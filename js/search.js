@@ -84,7 +84,7 @@
     if (S.saved) u.set("saved", "1"); if (S.sort !== "featured") u.set("sort", S.sort); if (S.view !== "split") u.set("view", S.view);
     history.replaceState(null, "", location.pathname + (u.toString() ? "?" + u : ""));
     // Returning from a property page restores these exact results
-    try { sessionStorage.setItem("gcre-last-search", location.pathname + location.search); } catch (e) {}
+    try { sessionStorage.setItem("gcre-last-search", (location.pathname.split("/").pop() || "properties.html") + location.search); } catch (e) {}
   }
 
   /* ---------- List ---------- */
