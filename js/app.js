@@ -407,7 +407,7 @@
     return `
     <div class="pp" id="pp">
       <div class="pp__panel" role="dialog" aria-label="Presentation controls">
-        <div class="pp__tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="color">Color</button><button role="tab" aria-selected="false" data-tab="type">Type</button><a class="pp-internal" href="brand.html">Applications ↗</a><button type="button" class="pp__close" aria-label="Close color and type panel">${G.icon.close}</button></div>
+        <div class="pp__tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="color">Color</button><button role="tab" aria-selected="false" data-tab="type">Type</button><button type="button" class="pp__close" aria-label="Close color and type panel">${G.icon.close}</button></div>
         <div class="pp__pane" data-pane="color">
           <p class="pp-internal">One website, re-skinned entirely through design tokens. Color and type are independent. Exploratory directions; none are approved.</p><p class="pp-client">Preview the website in each color direction. Color and typography can be combined freely.</p>
           ${opts}
