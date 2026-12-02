@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Broker | Guggenheim Commercial Real Estate Group</title>
+  <meta name="description" content="Broker profile and active listings.">
+  <meta name="theme-color" content="#07142A">
+  <link rel="icon" href="assets/brand/logo-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600&family=Inter:wght@300;400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Manrope:wght@500;600;700;800&family=Montserrat:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" crossorigin>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css?v=15.2">
+  <link rel="stylesheet" href="css/styles.css?v=15.2">
+  <link rel="stylesheet" href="css/r10.css">
+  <link rel="stylesheet" href="css/r11.css">
+  <link rel="stylesheet" href="css/r12.css?v=15">
+  <link rel="stylesheet" href="css/r13.css?v=15.2">
+  <link rel="stylesheet" href="css/r15.css?v=15.2">
+</head>
+<body>
+<main id="main">
+  <section class="bp-head" id="bHead"></section>
+  <section class="section bp-detail">
+    <div class="wrap bp-detail__grid" id="bDetail"></div>
+  </section>
+  <section class="section band" id="listings" aria-label="Current property listings">
+    <div class="wrap">
+      <header class="sh"><div class="sh__text"><div class="eyebrow">Current Property Listings</div><h2 class="sh__title" id="bListTitle"></h2></div></header>
+      <div class="cards cards--grid" id="bListings"></div>
+      <div class="p-map map" id="bMap" style="height:420px;margin-top:var(--s-7)"></div>
+    </div>
+  </section>
+  <section class="section" aria-label="More brokers">
+    <div class="wrap">
+      <header class="sh"><div class="sh__text"><div class="eyebrow">Our Team</div><h2 class="sh__title">More of the Team</h2></div><div class="sh__cta"><a class="btn btn--lg btn--outline" href="team.html">View All Brokers</a></div></header>
+      <div class="people people--small" id="bMore"></div>
+    </div>
+  </section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" crossorigin></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js" crossorigin></script>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" crossorigin></script>
+<script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.3/leaflet-maplibre-gl.js" crossorigin></script>
+<script src="js/data.js?v=15"></script>
+<script src="js/app.js?v=15.2"></script>
+<script src="js/r10.js"></script>
+<script src="js/r12.js?v=15"></script>
+<script src="js/r13.js?v=15.1"></script>
+<script src="js/r15.js?v=15.2"></script>
+<script>
+(function () {
+  const G = GCRE, $ = G.$;
+  const id = new URLSearchParams(location.search).get("id") || "steven-roth";
+  const b = G.getBroker(id) || G.brokers[0];
+  const list = G.listingsFor(b.id);
+  const first = b.name.split(" ")[0];
+  const titleOk = !/confirm/i.test(b.title);
+  document.title = `${b.name}, ${titleOk ? b.title : "Broker"} | Guggenheim CRE`;
+  G.mount("team");
+  const bio = Array.isArray(b.bio) ? b.bio : [b.bio];
+  const vcf = ["BEGIN:VCARD", "VERSION:3.0", `N:${b.name.split(" ").slice(-1)[0]};${b.name.split(" ")[0]};;;`, `FN:${b.name}`, "ORG:Guggenheim Commercial Real Estate Group", ...(/confirm/i.test(b.title) ? [] : [`TITLE:${b.title}`]), ...(b.phone === "216.765.8000" ? ["TEL;TYPE=WORK,VOICE:216.765.8000"] : [`TEL;TYPE=WORK,VOICE:${b.phone}`, "TEL;TYPE=MAIN:216.765.8000"]), `EMAIL;TYPE=WORK:${b.email}`, "ADR;TYPE=WORK:;;30775 Bainbridge Rd., Suite 210;Solon;OH;44139;USA", "URL:https://www.guggenheiminc.com", ...(b.linkedin ? [`X-SOCIALPROFILE;type=linkedin:${b.linkedin}`, `URL;type=LinkedIn:${b.linkedin}`] : []), "END:VCARD"].join("\r\n");
+  const vcard = "data:text/vcard;charset=utf-8," + encodeURIComponent(vcf);
+
+  $("#bHead").innerHTML = `
+    <div class="wrap bp-head__grid">
+      <div class="bp-head__portrait portrait"><img src="${b.photo}" alt="${b.name}"></div>
+      <div class="bp-head__text">
+        <div class="crumbs"><a href="team.html">Our Team</a><span>/</span><span>${b.name}</span></div>
+        <h1 class="sh__title bp-head__name">${b.name}</h1>
+        <div class="bp-head__title ${titleOk ? "" : "internal-only"}">${b.title}</div>
+        <div class="bp-actions" role="group" aria-label="Contact ${b.name}">
+          <a class="bp-act bp-act--main" href="mailto:${b.email}">${G.icon.doc}<span>Email</span></a>
+          <a class="bp-act" href="${G.tel(b.phone)}">${G.icon.phone}<span>Call ${b.phone}</span></a>
+          <a class="bp-act" href="${vcard}" download="${b.name.replace(/\s+/g, "-")}.vcf">${G.icon.card}<span>Download vCard</span></a>
+          ${b.linkedin ? `<a class="bp-act" href="${b.linkedin}" target="_blank" rel="noopener">${G.icon.ext}<span>LinkedIn</span></a>` : `<span class="bp-act bp-act--na internal-only">No LinkedIn profile on file</span>`}
+          <a class="bp-act" href="#bio">${G.icon.arrow}<span>Full Biography</span></a>
+          <a class="bp-act" href="#listings">${G.icon.map}<span>View Properties</span></a>
+        </div>
+      </div>
+    </div>`;
+
+  $("#bDetail").innerHTML = `
+    <div class="bp-bio" id="bio" style="scroll-margin-top:120px">
+      <div class="eyebrow">Professional Biography</div>
+      ${bio.map((t, i) => `<p class="${i ? "bp-bio__p" : "lead"}">${t}</p>`).join("")}
+      ${(b.review || []).length ? `<div class="data-note bp-review"><strong>For Guggenheim review:</strong><ul>${b.review.map((r) => `<li>${r}</li>`).join("")}</ul><span>Source: ${b.source}</span></div>` : `<p class="data-note">Source: ${b.source}</p>`}
+    </div>
+    <aside class="bp-side">
+      <div class="bp-block"><div class="eyebrow">Areas of Expertise</div><ul class="bp-tags">${b.focus.map((f) => `<li>${f}</li>`).join("")}</ul></div>
+      ${(b.credentials || []).length ? `<div class="bp-block"><div class="eyebrow">Education &amp; Affiliations</div><ul class="bp-creds">${b.credentials.map((c) => `<li>${c}</li>`).join("")}</ul></div>` : ""}
+      <div class="bp-block"><div class="eyebrow">Contact Information</div>
+        <dl class="bp-contact"><div><dt>${/^216\.765\.8000$/.test(b.phone) ? "Office" : "Direct"}</dt><dd><a href="${G.tel(b.phone)}">${b.phone}</a></dd></div><div><dt>Email</dt><dd><a href="mailto:${b.email}">${b.email}</a></dd></div>${b.linkedin ? `<div><dt>LinkedIn</dt><dd><a href="${b.linkedin}" target="_blank" rel="noopener">View Profile</a></dd></div>` : ""}<div><dt>Office</dt><dd>30775 Bainbridge Rd., Suite 210<br>Solon, OH 44139</dd></div></dl>
+        </div>
+    </aside>`;
+
+  $("#bListTitle").textContent = list.length ? `${first}'s Listings` : "No Current Listings";
+  $("#bListings").innerHTML = list.map((p) => G.cardHTML(p)).join("");
+  G.wireOpeners($("#bListings"));
+
+  const map = G.createMap($("#bMap"), { scroll: false });
+  if (map && list.length) {
+    list.forEach((p) => L.marker([p.lat, p.lng], { icon: G.pinIcon(p, p.name) }).addTo(map).bindPopup(G.popupHTML(p), { maxWidth: 280, minWidth: 280 }));
+    G.officeMarker(map);
+    const neo = list.filter((p) => p.lng > -82.3 && p.lat > 40.9); const use = neo.length ? neo : list;
+    if (use.length === 1) map.setView([use[0].lat, use[0].lng], 12); else map.fitTo(L.latLngBounds(use.map((p) => [p.lat, p.lng])).pad(0.2));
+  }
+
+  $("#bMore").innerHTML = G.brokers.filter((x) => x.id !== b.id).map((x) => `<a class="person" href="broker.html?id=${x.id}"><div class="portrait"><img src="${x.photo}" alt="${x.name}" loading="lazy"></div><h3>${x.name}</h3><div class="person__title ${/confirm/i.test(x.title) ? "internal-only" : ""}">${x.title}</div><span class="person__cta">View Profile ${G.icon.arrow}</span></a>`).join("");
+  G.wireOpeners(document); G.reveal(document);
+})();
+</script>
+</body>
+</html>

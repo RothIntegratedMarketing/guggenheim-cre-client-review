@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Services | Guggenheim Commercial Real Estate Group</title>
+  <meta name="description" content="Commercial real estate services from Guggenheim Commercial Real Estate Group.">
+  <meta name="theme-color" content="#07142A">
+  <link rel="icon" href="assets/brand/logo-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600&family=Inter:wght@300;400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Manrope:wght@500;600;700;800&family=Montserrat:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+
+  <link rel="stylesheet" href="css/tokens.css?v=15.2">
+  <link rel="stylesheet" href="css/styles.css?v=15.2">
+  <link rel="stylesheet" href="css/r10.css">
+  <link rel="stylesheet" href="css/r11.css">
+  <link rel="stylesheet" href="css/r12.css?v=15">
+  <link rel="stylesheet" href="css/r13.css?v=15.2">
+  <link rel="stylesheet" href="css/r15.css?v=15.2">
+</head>
+<body>
+<!-- Revision 12: one template, four distinct service experiences. Each service sets its own hero
+     layers, right-hand element, section order, interactive diagram, proof placeholders and form. -->
+<main id="main" class="sv12"></main>
+<script src="js/data.js?v=15"></script>
+<script src="js/app.js?v=15.2"></script>
+<script src="js/r10.js"></script>
+<script src="js/r12.js?v=15"></script>
+<script src="js/r13.js?v=15.1"></script>
+<script src="js/r15.js?v=15.2"></script>
+<script>
+(function () {
+  const G = GCRE, $ = G.$, $$ = G.$$;
+  const ARROW = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
+  const DOWN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg>';
+  const n2 = (i) => String(i + 1).padStart(2, "0");
+  const opts = (a) => a.map((o) => `<option>${o}</option>`).join("");
+
+  /* ---------- Conceptual diagrams (no real property or data) ---------- */
+  const DIAGRAMS = {
+    landlord: { title: "The Anatomy of a Location", keys: [["access", "Accessibility"], ["config", "Configuration"], ["vis", "Visibility"], ["biz", "Surrounding Businesses"], ["trade", "Trade Area"], ["demand", "Demand Generators"]], map: ["trade", "config", "vis", "access", "biz", "demand"], legacy: true,
+      svg: `<g class="L L-trade"><circle cx="300" cy="230" r="210"/><circle cx="300" cy="230" r="140"/><circle cx="300" cy="230" r="70"/><text x="300" y="34">Trade area rings (illustrative)</text></g>
+          <g class="L L-access"><path d="M0 330 H600"/><path d="M0 344 H600"/><path d="M150 460 V0"/><path d="M164 460 V0"/><path class="car" d="M-20 337 h16"/><path class="car car--2" d="M157 470 v-16"/><text x="470" y="322">Arterial access</text></g>
+          <g class="L L-config"><rect x="230" y="160" width="190" height="70"/><g class="stalls">${Array.from({ length: 16 }, (_, i) => `<line x1="${232 + i * 12}" y1="250" x2="${232 + i * 12}" y2="300"/>`).join("")}</g><rect class="avail" x="340" y="160" width="40" height="70"/><text x="236" y="152">Building and parking configuration</text><text class="avail-t" x="344" y="198">Avail.</text></g>
+          <g class="L L-vis"><path d="M157 330 L230 175 L230 230 Z"/><text x="40" y="250">Visibility</text></g>
+          <g class="L L-biz"><rect x="440" y="60" width="50" height="34"/><rect x="500" y="110" width="44" height="30"/><rect x="60" y="80" width="56" height="36"/><rect x="460" y="380" width="60" height="40"/><text x="438" y="52">Surrounding businesses</text></g>
+          <g class="L L-demand"><circle cx="80" cy="400" r="14"/><circle cx="530" cy="250" r="14"/><circle cx="420" cy="420" r="10"/><text x="40" y="436">Demand generators</text></g>` },
+    tenant: { title: "The Site Selection Lens", keys: [["define", "Requirement"], ["search", "Market Survey"], ["compare", "Site Comparison"], ["negotiate", "Terms"], ["occupy", "Selected Site"]],
+      svg: `<g class="dg-l" data-k="search"><path class="rd" d="M0 120 H600 M0 316 H600 M186 0 V460 M436 0 V460"/>${[[70, 70], [250, 60], [520, 150], [90, 200], [270, 170], [380, 200], [560, 260], [60, 380], [220, 400], [380, 420], [520, 380], [300, 350]].map(([x, y]) => `<rect class="opt" x="${x - 5}" y="${y - 5}" width="10" height="10"/>`).join("")}<text x="300" y="448">Listed and off-market options</text></g>
+          <g class="dg-l" data-k="define"><rect class="card" x="22" y="18" width="148" height="78"/><text x="34" y="40">Requirement</text><path class="ln" d="M34 56 H150 M34 70 H128 M34 84 H140"/></g>
+          <g class="dg-l" data-k="compare">${[["A", 120, 250], ["B", 320, 262], ["C", 500, 330]].map(([l, x, y]) => `<circle class="ring" cx="${x}" cy="${y}" r="48"/><rect class="site" x="${x - 8}" y="${y - 8}" width="16" height="16"/><text x="${x - 20}" y="${y - 58}">Site ${l}</text>`).join("")}</g>
+          <g class="dg-l" data-k="negotiate"><path class="ln" d="M328 254 C 380 200, 420 170, 452 150"/><rect class="card" x="452" y="70" width="96" height="112"/><text x="466" y="94">Terms</text><path class="ln" d="M466 110 H534 M466 126 H520 M466 142 H530 M466 158 H510"/></g>
+          <g class="dg-l" data-k="occupy"><rect class="sel" x="310" y="252" width="20" height="20"/><circle class="pulse" cx="320" cy="262" r="20"/><text x="346" y="300">Selected</text></g>` },
+    buyer: { title: "Opportunity Evaluation", keys: [["define", "Criteria"], ["source", "Sourcing"], ["evaluate", "Evaluation"], ["acquire", "Acquisition"]],
+      svg: `<g class="dg-l" data-k="define"><text x="60" y="34">Acquisition criteria</text><path class="bar" d="M60 50 H200 M220 50 H310 M330 50 H450 M470 50 H540"/></g>
+          <g class="dg-l" data-k="source">${Array.from({ length: 26 }, (_, i) => `<circle class="pt" cx="${70 + (i * 79) % 470}" cy="${92 + (i * 37) % 64}" r="3.5"/>`).join("")}<text x="60" y="180">Marketed and off-market opportunities</text></g>
+          <g class="dg-l" data-k="evaluate"><path class="ln" d="M60 196 L262 392 M540 196 L338 392"/><path class="cut" d="M100 236 H500 M162 296 H438 M222 354 H378"/>${[[150, 218], [230, 222], [330, 214], [430, 220], [210, 278], [300, 282], [390, 276], [270, 336], [330, 338]].map(([x, y]) => `<circle class="pt" cx="${x}" cy="${y}" r="3.5"/>`).join("")}<text x="508" y="232">Tenancy</text><text x="446" y="292">Terms</text><text x="386" y="350">Market</text></g>
+          <g class="dg-l" data-k="acquire"><circle class="sel" cx="300" cy="418" r="9"/><circle class="pulse" cx="300" cy="418" r="22"/><text x="332" y="424">Acquisition</text></g>` },
+    seller: { title: "Market Exposure", keys: [["value", "Value"], ["prepare", "Materials"], ["market", "Buyer Outreach"], ["close", "Closing"]],
+      svg: `<g class="dg-l" data-k="market"><circle class="ring" cx="300" cy="240" r="112"/><circle class="ring" cx="300" cy="240" r="166"/><circle class="ring" cx="300" cy="240" r="218"/>${[[112, 200], [112, 330], [166, 250], [166, 30], [166, 140], [218, 300], [218, 190], [218, 75]].map(([r, a]) => { const t = a * Math.PI / 180; return `<circle class="pt" cx="${(300 + Math.cos(t) * r).toFixed(1)}" cy="${(240 + Math.sin(t) * r).toFixed(1)}" r="4"/>`; }).join("")}<text x="380" y="132">Investor network</text><text x="430" y="86">Cooperating brokers</text><text x="470" y="42">Listing platforms</text></g>
+          <g class="dg-l" data-k="value"><rect class="sel" x="282" y="222" width="36" height="36"/>${Array.from({ length: 12 }, (_, i) => { const t = i * 30 * Math.PI / 180; return `<path class="ln" d="M${(300 + Math.cos(t) * 34).toFixed(1)} ${(240 + Math.sin(t) * 34).toFixed(1)} L${(300 + Math.cos(t) * 42).toFixed(1)} ${(240 + Math.sin(t) * 42).toFixed(1)}"/>`; }).join("")}<text x="280" y="296">Value</text></g>
+          <g class="dg-l" data-k="prepare"><rect class="card" x="196" y="196" width="40" height="52"/><rect class="card" x="364" y="196" width="40" height="52"/><rect class="card" x="280" y="306" width="40" height="52"/><text x="150" y="188">Teaser</text><text x="372" y="270">Offering memorandum</text><text x="250" y="380">Due diligence</text></g>
+          <g class="dg-l" data-k="close"><path class="ln ln--b" d="M${(300 + Math.cos(190 * Math.PI / 180) * 218).toFixed(1)} ${(240 + Math.sin(190 * Math.PI / 180) * 218).toFixed(1)} C 160 260, 220 250, 282 242"/><circle class="pulse" cx="300" cy="240" r="30"/><text x="40" y="250">Selected buyer</text></g>` }
+  };
+
+  /* ---------- Services ---------- */
+  const SV = {
+    landlord: {
+      name: "Landlord Representation", kicker: "For Property Owners", title: ["Turn Available Space", "Into Lasting Value"], layers: "elevation", mark: true,
+      lede: "Strategic positioning, marketing and leasing support that connects your property with qualified tenants.",
+      cta: "Request a Leasing Strategy", aside: "index",
+      overTitle: ["Leasing Strategy Built", "Around Your Property"],
+      over: ["Every available space competes for attention. We position your property around what makes it valuable to the right tenants, then put it in front of them through a coordinated marketing and outreach program.", "From pricing guidance to lease execution, you have one team accountable for strategy, exposure, negotiation and reporting."],
+      feature: { id: "disciplines", eyebrow: "What Ownership Receives", title: ["Five Disciplines,", "One Accountable Team"], layout: "rows", items: [
+        ["Property Positioning", "Defining what makes the property valuable to the right tenants: its strongest uses, the ideal tenant profile and its advantages over competing space.", ["Market analysis of comparable availability and asking rates", "Trade area intelligence: demographics, traffic and demand generators"]],
+        ["Tenant Targeting", "Identifying the operators and categories that fit the space, the center and the trade area, then pursuing them directly.", ["Merchandising and co-tenancy strategy", "Direct operator outreach"]],
+        ["Marketing Exposure", "A coordinated program that keeps the space in front of decision makers and the cooperating broker community.", ["Brochures, site plans, signage and email campaigns", "Listing distribution on CoStar, LoopNet and Crexi"]],
+        ["Negotiation", "Comparing proposals, structuring letters of intent and negotiating lease terms on ownership's behalf.", ["Proposal comparison and recommendations", "Letter of intent through lease execution"]],
+        ["Reporting", "Regular activity reports, so ownership always knows where leasing stands and what the market is saying.", ["Inquiries, tours, proposals and feedback", "Agreed cadence plus immediate notice of proposals"]] ] },
+      aud: [["Shopping Center Owners", "Merchandising and co-tenancy strategy that supports the whole center, not just the next lease."], ["Single-Tenant and Net Lease Owners", "Backfill planning and tenant targeting for vacated freestanding and pad sites."], ["Office and Flex Owners", "Positioning for smaller users and suite-by-suite leasing plans."], ["Property Managers", "Leasing support coordinated with on-site operations and ownership reporting."]],
+      del: null,
+      apTitle: ["Positioning, Exposure,", "Execution"], steps: [["Evaluate", "Property, trade area and competitive set."], ["Position", "Target tenants, pricing guidance and marketing plan."], ["Market", "Listing distribution, outreach and tours."], ["Negotiate", "Proposals, letters of intent and lease terms."], ["Report", "Activity, feedback and next steps."]],
+      faq: [["How do you set an asking rent?", "We review comparable availability, recent leasing activity, the property's condition and its trade area, then recommend a range and the terms that support it."], ["Where will my property be marketed?", "Through Guggenheim's own channels and commercial listing platforms such as CoStar, LoopNet and Crexi, supported by direct outreach to operators and brokers."], ["How often will I hear from you?", "Reporting cadence is agreed up front; most owners receive regular activity summaries plus immediate notice of proposals."]],
+      order: ["over", "feature", "approach", "aud", "proof", "faq", "form"],
+      proof: { k: "Landlord Representation", t: ["Leasing", "Case Study"], q: "An ownership testimonial about leasing results will appear here once approved." },
+      form: { title: ["Request a", "Leasing Strategy"], lede: "Tell us about the property and the space you need to lease. A Guggenheim broker will review it and recommend next steps.", submit: "Request a Leasing Strategy",
+        fields: `<div class="fld"><label for="sf5">Property Address *</label><input id="sf5" data-map="address" required autocomplete="street-address"></div>
+          <div class="row2"><div class="fld"><label for="sf6">Property Type</label><select id="sf6">${opts(["Retail", "Office", "Industrial", "Mixed-Use", "Other"])}</select></div><div class="fld"><label for="sf7">Available Space (SF)</label><input id="sf7" inputmode="numeric" placeholder="For example 4,500"></div></div>
+          <div class="fld"><label for="sf8">Current Situation</label><select id="sf8">${opts(["Vacant now", "Vacancy within 12 months", "Repositioning the property", "Reviewing current representation", "Other"])}</select></div>` } },
+    tenant: {
+      name: "Tenant Representation", kicker: "For Businesses", title: ["Your Next Location Starts", "With the Right Strategy"], layers: "", photo: "svc-tenant", heroBtn: ["Search Available Properties", "properties.html"],
+      lede: "Guidance through site selection and lease negotiation, informed by market knowledge and your business requirements.",
+      cta: "Submit Your Space Requirements", aside: "mini",
+      mini: { title: "Submit Your Space Requirements", lede: "Tell us what you're looking for, and our team can help identify the right opportunities.", fields: `<div class="fld"><label for="m1">Use</label><select id="m1" data-map="use">${opts(["Retail", "Restaurant", "Medical or Service", "Office", "Industrial or Flex", "Other"])}</select></div><div class="fld"><label for="m2">Size Needed (SF)</label><input id="m2" data-map="size" inputmode="numeric" placeholder="For example 2,000 to 4,000"></div><div class="fld"><label for="m3">Email *</label><input id="m3" data-map="email" type="email" required autocomplete="email"></div>`, go: "Continue" },
+      overTitle: ["The Right Space", "on the Right Terms"], over: ["We start with how your business operates, then identify locations that fit your customers, staff, budget and growth plans.", "Our role is to represent your interests through tours, comparisons and negotiation, so the decision is yours and the terms protect it."],
+      feature: { id: "evaluate", eyebrow: "What We Evaluate", title: ["Five Questions", "Behind Every Site"], layout: "grid", items: [
+        ["Trade Area", "Who lives, works and shops within reach of the site, and how that matches your customer.", []],
+        ["Visibility and Access", "How easily customers see, reach and park at the location.", []],
+        ["Co-tenancy", "The neighbors that draw traffic to the site, and those that compete for it.", []],
+        ["Occupancy Costs", "Rent, operating expenses, buildout and the timeline to open.", []],
+        ["Lease Terms", "Term, options, concessions and the protections your business needs.", []] ] },
+      aud: [["Retailers and Restaurants", "Visibility, access and co-tenancy that support sales."], ["Service and Medical Users", "Convenient access, parking and suitable buildouts."], ["Office Users", "Space planning and terms that match headcount and growth."], ["Expanding Brands", "Market-by-market site selection support."]],
+      del: [["Requirements Definition", "Size, budget, use, timing and must-haves."], ["Market Survey", "On- and off-market options that fit the requirement."], ["Tours and Comparisons", "Side-by-side analysis of sites and terms."], ["Trade Area and Co-tenancy Review", "Customers, competitors and neighbors around each site."], ["Proposal and Negotiation", "Letters of intent, concessions and lease terms."], ["Occupancy Planning", "Timelines for buildout, permits and opening."]],
+      apTitle: ["Search, Compare,", "Negotiate"], steps: [["Define", "Your requirements and priorities."], ["Search", "Listed and off-market options."], ["Compare", "Sites, costs and terms."], ["Negotiate", "Proposals and lease terms."], ["Occupy", "Coordination through opening."]],
+      faq: [["Do I pay for tenant representation?", "Fee structures vary by assignment and are discussed up front."], ["Can you find space that isn't listed?", "Yes. We also look beyond publicly marketed properties through owner relationships."], ["How early should we start?", "Ideally well before your current lease expires or your opening date, so there is time to compare options and negotiate."]],
+      order: ["over", "approach", "feature", "del", "aud", "proof", "faq", "form"],
+      proof: { k: "Tenant Representation", t: ["Site Selection", "Case Study"], q: "A client testimonial about finding the right location will appear here once approved." },
+      form: { title: ["Submit Your", "Space Requirements"], lede: "Share what your business needs. A Guggenheim broker will follow up with options that fit, including space that may not be publicly listed.", submit: "Submit Requirements",
+        fields: `<div class="row2"><div class="fld"><label for="sf5">Use *</label><select id="sf5" data-map="use" required>${opts(["Retail", "Restaurant", "Medical or Service", "Office", "Industrial or Flex", "Other"])}</select></div><div class="fld"><label for="sf6">Size Needed (SF)</label><input id="sf6" data-map="size" inputmode="numeric" placeholder="For example 2,000 to 4,000"></div></div>
+          <div class="row2"><div class="fld"><label for="sf7">Preferred Areas</label><input id="sf7" placeholder="Communities or corridors"></div><div class="fld"><label for="sf8">Target Occupancy</label><select id="sf8">${opts(["Within 3 months", "3 to 6 months", "6 to 12 months", "More than 12 months", "Not sure yet"])}</select></div></div>` } },
+    buyer: {
+      name: "Buyer Representation", kicker: "For Investors and Buyers", title: ["Invest With", "Greater Market Insight"], layers: "", photo: "ed-buyer", heroBtn: ["Explore Market Insights", "insights.html"],
+      lede: "Acquisition guidance informed by market analysis, underwriting support and transaction experience.",
+      cta: "Share Your Investment Requirements", aside: "mini",
+      mini: { title: "Share Your Investment Criteria", lede: "Connect with our team to identify opportunities aligned with your investment objectives.", fields: `<div class="fld"><label for="m1">Asset Type</label><select id="m1" data-map="asset">${opts(["Retail", "Net Lease", "Office", "Industrial", "Multifamily", "Land", "Open to options"])}</select></div><div class="fld"><label for="m2">Price Range</label><select id="m2" data-map="price">${opts(["Under $1 million", "$1 to $5 million", "$5 to $10 million", "Over $10 million", "Not sure yet"])}</select></div><div class="fld"><label for="m3">Email *</label><input id="m3" data-map="email" type="email" required autocomplete="email"></div>`, go: "Continue" },
+      overTitle: ["Acquisitions", "With Context"], over: ["We help buyers evaluate opportunities against their objectives, from net lease assets to multi-tenant retail.", "Every opportunity is weighed on tenancy, lease terms and the market around it, so you can act with confidence when the right asset appears."],
+      feature: null,
+      aud: [["Private Investors", "Income-producing assets that match return and risk goals."], ["1031 Exchange Buyers", "Timely identification of replacement properties."], ["Owner-Users", "Buildings that fit operations and long-term plans."]],
+      del: [["Acquisition Criteria", "Asset type, market, price and return targets."], ["Opportunity Sourcing", "Marketed and off-market opportunities."], ["Market and Lease Review", "Tenancy, lease terms and market context."], ["Offer and Negotiation", "Letters of intent and purchase terms."], ["Due Diligence Coordination", "Timelines, documents and third-party reports."]],
+      apTitle: ["Source, Evaluate,", "Acquire"], steps: [["Define", "Investment criteria."], ["Source", "Listed and off-market assets."], ["Evaluate", "Tenancy, terms and market."], ["Acquire", "Negotiation through closing."]],
+      faq: [["What types of investments do you cover?", "Final service scope to be confirmed by Guggenheim."], ["Can you help with a 1031 exchange?", "We can help identify replacement properties within your timeline. Tax and legal questions should go to your advisors."]],
+      order: ["over", "aud", "approach", "del", "proof", "faq", "form"],
+      proof: { k: "Buyer Representation", t: ["Acquisition", "Case Study"], q: "An investor testimonial about an acquisition will appear here once approved." },
+      form: { title: ["Share Your", "Investment Requirements"], lede: "Tell us what you are looking for. A Guggenheim broker will follow up with opportunities that fit, including assets that may not be publicly marketed.", submit: "Share Requirements",
+        fields: `<div class="row2"><div class="fld"><label for="sf5">Asset Type</label><select id="sf5" data-map="asset">${opts(["Retail", "Net Lease", "Office", "Industrial", "Multifamily", "Land", "Open to options"])}</select></div><div class="fld"><label for="sf6">Price Range</label><select id="sf6" data-map="price">${opts(["Under $1 million", "$1 to $5 million", "$5 to $10 million", "Over $10 million", "Not sure yet"])}</select></div></div>
+          <div class="row2"><div class="fld"><label for="sf7">Target Markets</label><input id="sf7" placeholder="Communities, counties or regions"></div><div class="fld"><label for="sf8">1031 Exchange</label><select id="sf8">${opts(["Not sure", "Yes", "No"])}</select></div></div>` } },
+    seller: {
+      name: "Seller Representation", kicker: "For Property Sellers", title: ["Prepare Your Asset", "for Its Next Opportunity"], layers: "valuation", mark: true, light: true, heroBtn: ["Explore Seller Resources", "insights.html"],
+      lede: "Positioning, marketing and negotiation designed to bring qualified buyers to the table.",
+      cta: "Request a Property Evaluation", aside: "mini",
+      mini: { title: "Request a Property Evaluation", fields: `<div class="fld"><label for="m1">Property Address *</label><input id="m1" data-map="address" required autocomplete="street-address"></div><div class="fld"><label for="m3">Email *</label><input id="m3" data-map="email" type="email" required autocomplete="email"></div>`, go: "Continue" },
+      overTitle: ["A Disposition Plan", "for Your Property"], over: ["We help owners understand market value, prepare offering materials and run a process that reaches qualified buyers.", "The aim is not only exposure, but the right buyers, comparable offers and a clear path to closing."],
+      feature: { id: "plan", eyebrow: "How a Sale Comes Together", title: ["From Valuation", "to Closing"], layout: "steps", items: [
+        ["Valuation Guidance", "A market-informed perspective on pricing, supported by comparable sales and the property's income.", []],
+        ["Offering Materials", "Teasers, offering memoranda and organized due diligence materials.", []],
+        ["Qualified Buyer Outreach", "Direct outreach to investors, cooperating brokers and commercial listing platforms.", []],
+        ["Transaction Strategy", "Comparing offers on price, certainty and timing, then negotiating through closing.", []] ] },
+      aud: [["Retail Property Owners", "Multi-tenant and single-tenant retail dispositions."], ["Net Lease Owners", "Positioning around tenant, term and location."], ["Owner-Users", "Selling or sale-leaseback planning."]],
+      del: [["Valuation Guidance", "Market-informed pricing perspective."], ["Offering Materials", "Teasers, offering memoranda and due diligence rooms."], ["Buyer Outreach", "Investor lists, cooperating brokers and listing platforms."], ["Offer Review and Negotiation", "Comparing terms, certainty and timing."], ["Closing Coordination", "Diligence through closing."]],
+      apTitle: ["Prepare, Market,", "Close"], steps: [["Value", "Pricing perspective."], ["Prepare", "Offering materials."], ["Market", "Buyer outreach."], ["Close", "Negotiation and diligence."]],
+      faq: [["How long does a sale take?", "Timing depends on the asset and market; your broker will outline a plan."], ["Will my sale be confidential?", "Confidentiality is agreed up front. Offering memoranda can be released only after a confidentiality agreement."]],
+      order: ["over", "approach", "feature", "aud", "proof", "faq", "form"],
+      proof: { k: "Seller Representation", t: ["Disposition", "Case Study"], q: "A seller testimonial about a disposition will appear here once approved." },
+      form: { title: ["Discuss Your", "Sale Strategy"], lede: "Share the property and your goals. A Guggenheim broker will prepare a perspective on value, timing and the right buyers.", submit: "Request a Property Evaluation",
+        fields: `<div class="fld"><label for="sf5">Property Address *</label><input id="sf5" data-map="address" required autocomplete="street-address"></div>
+          <div class="row2"><div class="fld"><label for="sf6">Occupancy</label><select id="sf6">${opts(["Fully leased", "Partially leased", "Vacant", "Owner-occupied"])}</select></div><div class="fld"><label for="sf7">Timing</label><select id="sf7">${opts(["Within 6 months", "6 to 12 months", "More than 12 months", "Exploring options"])}</select></div></div>` } }
+  };
+  const key = SV[new URLSearchParams(location.search).get("s")] ? new URLSearchParams(location.search).get("s") : "landlord";
+  const d = SV[key], dg = DIAGRAMS[key];
+  const mix = ([a, b]) => `<span>${a}</span> <b>${b}</b>`;
+  document.title = `${d.name} | Guggenheim Commercial Real Estate Group`;
+
+  /* ---------- Hero ---------- */
+  const asideHTML = d.aside === "index"
+    ? `<nav class="sv12-index" aria-label="${d.feature.eyebrow}"><span class="sv12-index__k">${d.feature.eyebrow}</span>${d.feature.items.map(([t], i) => `<a href="#${d.feature.id}-${i + 1}"><span class="r12-big">${n2(i)}</span><b>${t}</b>${ARROW}</a>`).join("")}</nav>`
+    : `<form class="form r12-hero-form" id="svMini" novalidate aria-label="${d.mini.title}"><div class="r12-hero-form__h"><span class="signal" aria-hidden="true"></span><b>${d.mini.title}</b></div>${d.mini.lede ? `<p class="r12-hero-form__lede">${d.mini.lede}</p>` : ""}${d.mini.fields}<button class="btn btn--lg btn--pill" type="submit">${d.mini.go} ${ARROW}</button></form>`;
+  const hero = `<section class="page-hero sv12-hero ${d.light ? "r12-light sv12-hero--light" : "on-dark"} ${d.photo ? "page-hero--photo sv12-hero--photo" : ""}" ${d.layers ? `data-layers="${d.layers}"` : ""} ${d.mark ? "data-mark" : ""} data-service="${key}">
+    ${d.photo ? `<div class="page-hero__media" data-stock="${d.photo}" data-w="1800" data-eager></div>` : ""}
+    <div class="wrap sv12-hero__grid">
+      <div class="sv12-hero__text">
+        <div class="eyebrow ${d.light ? "" : "eyebrow--dark"}" data-reveal>${d.kicker}</div>
+        <h1 class="sh__title page-title r12-stack" data-reveal data-reveal-delay="1">${mix(d.title)}</h1>
+        <p class="sh__lede page-lede" data-reveal data-reveal-delay="2">${d.lede}</p>
+        <div class="btn-row" data-reveal data-reveal-delay="3"><a class="btn btn--lg ${d.light ? "" : "btn--light"} btn--pill" href="${d.heroBtn ? d.heroBtn[1] : "#svForm"}">${d.heroBtn ? d.heroBtn[0] : d.cta}</a><a class="btn btn--lg btn--outline btn--pill" href="tel:+12167658000">Call 216 765 8000</a></div>
+      </div>
+      <div class="sv12-hero__aside" data-reveal data-reveal-delay="3">${asideHTML}</div>
+    </div>
+  </section>`;
+  const nav = `<nav class="sv12-nav" aria-label="Service pages"><div class="wrap sv12-nav__in">${Object.entries(SV).map(([k, v]) => `<a href="service.html?s=${k}" ${k === key ? 'aria-current="page"' : ""}>${v.name}</a>`).join("")}<a href="property-managers.html">Property Managers</a></div></nav>`;
+
+  /* ---------- Sections ---------- */
+  const S = {};
+  S.over = `<section class="section sv-over sv12-over" data-variant="${key}"><div class="wrap sv-over__grid"><div><div class="eyebrow">Overview</div><h2 class="sh__title">${mix(d.overTitle)}</h2></div><div class="sv-over__body">${d.over.map((p, i) => `<p class="${i ? "" : "sv12-over__lead"}">${p}</p>`).join("")}</div></div></section>`;
+  if (d.feature) {
+    const f = d.feature;
+    S.feature = `<section class="section sv12-feature sv12-feature--${f.layout}" id="${f.id}"><div class="wrap"><header class="sh"><div class="sh__text"><div class="eyebrow">${f.eyebrow}</div><h2 class="sh__title">${mix(f.title)}</h2></div></header>
+      <ol class="sv12-f${f.layout === "steps" ? " how__steps" : ""}">${f.items.map(([t, x, sub], i) => `<li class="sv12-f__i" id="${f.id}-${i + 1}" tabindex="0"><span class="sv12-f__n r12-big" aria-hidden="true">${n2(i)}</span><div class="sv12-f__b"><h3>${t}</h3><p>${x}</p>${sub && sub.length ? `<ul>${sub.map((s) => `<li>${s}</li>`).join("")}</ul>` : ""}</div></li>`).join("")}</ol></div></section>`;
+  }
+  S.aud = `<section class="section band sv12-aud"><div class="wrap"><header class="sh"><div class="sh__text"><div class="eyebrow">Who It's For</div><h2 class="sh__title">Benefits <b>by Audience</b></h2></div></header><div class="sv-aud" style="--n:${d.aud.length}">${d.aud.map(([t, x], i) => `<div class="sv-aud__i" tabindex="0"><span>${n2(i)}</span><h3>${t}</h3><p>${x}</p></div>`).join("")}</div></div></section>`;
+  if (d.del) S.del = `<section class="section sv12-del"><div class="wrap"><header class="sh"><div class="sh__text"><div class="eyebrow">Our Scope of Work</div><h2 class="sh__title">Service <b>Deliverables</b></h2></div></header><ol class="sv-del">${d.del.map(([t, x], i) => `<li tabindex="0"><span class="sv-del__n">${n2(i)}</span><h3>${t}</h3><p>${x}</p></li>`).join("")}</ol></div></section>`;
+  const keys = dg.keys;
+  const layerFor = (i) => (dg.map ? dg.map[i % dg.map.length] : keys[Math.min(i, keys.length - 1)][0]);
+  S.approach = `<section class="section lit on-dark sv-approach sv12-approach" id="approach"><div class="wrap sv-approach__grid">
+      <div><div class="eyebrow eyebrow--dark">The Guggenheim Approach</div><h2 class="sh__title">${mix(d.apTitle)}</h2>
+        <ol class="sv-steps" id="svSteps">${d.steps.map(([t, x], i) => `<li tabindex="0" data-l="${layerFor(i)}"><span>${n2(i)}</span><b>${t}</b><em>${x}</em></li>`).join("")}</ol></div>
+      <figure class="anat ${dg.legacy ? "" : "dg"}" id="anatomy" aria-label="Conceptual diagram: ${dg.title}">
+        <div class="anat__head"><span class="eyebrow eyebrow--dark">${dg.title}</span><span class="anat__tag">Conceptual diagram</span></div>
+        <svg class="anat__svg" viewBox="0 0 600 460" aria-hidden="true">${dg.svg}</svg>
+        <div class="anat__keys" role="group" aria-label="Diagram layers">${keys.map(([k, l]) => `<button type="button" data-l="${k}" aria-pressed="true">${l}</button>`).join("")}</div>
+        <figcaption>Conceptual illustration of the factors we evaluate. It does not depict a specific property or real data.</figcaption>
+      </figure></div></section>`;
+  S.proof = `<section class="section sv12-proof" aria-label="Proven results"><div class="wrap sv12-proof__grid">
+      <a class="sv12-cs" href="case-studies.html"><span class="r12-cs__k">${d.proof.k}</span><h3>${mix(d.proof.t)}</h3><span class="r12-ph">Case study in preparation</span>
+        <dl><div><dt>Objective</dt><dd>Client objective</dd></div><div><dt>Challenge</dt><dd>Market challenge</dd></div><div><dt>Strategy</dt><dd>Guggenheim approach</dd></div><div><dt>Outcome</dt><dd>Verified result</dd></div></dl>
+        <span class="sv12-cs__go">View Case Studies ${ARROW}</span></a>
+      <figure class="sv12-q"><span class="r12-q__mark" aria-hidden="true">&ldquo;</span><blockquote>${d.proof.q}</blockquote><figcaption><span>Client name and company</span><span class="r12-ph">Testimonial placeholder</span></figcaption></figure>
+    </div></section>`;
+  S.faq = `<section class="section band sv12-faq"><div class="wrap"><header class="sh"><div class="sh__text"><div class="eyebrow">Questions</div><h2 class="sh__title faq-title">Frequently Asked <b>Questions</b></h2></div></header><div class="faq"><div class="faq__group">${d.faq.map(([q, a]) => `<details class="faq__item"><summary>${q}</summary><p>${a}</p></details>`).join("")}</div></div>
+      <div class="r12-next-wrap"><a class="r12-next" href="#svForm"><span>Next Step</span><span class="r12-next__c">${DOWN}</span></a></div></div></section>`;
+  const mail = `mailto:brokerage@guggenheiminc.com?subject=${encodeURIComponent(d.name + " services overview")}`;
+  S.form = `<section class="section sv-form-wrap sv12-form" id="svForm"><div class="wrap sv-form">
+      <div class="sv12-form__intro"><div class="eyebrow">Next Step</div><h2 class="sh__title">${mix(d.form.title)}</h2><p class="muted">${d.form.lede}</p>
+        <ul class="sv12-alt">
+          <li><a href="tel:+12167658000"><span class="sv12-alt__k">Prefer to Talk</span><b>Call 216 765 8000</b>${ARROW}</a></li>
+          <li><a href="#" data-open="contact"><span class="sv12-alt__k">Choose a Broker</span><b>Reach a Broker Directly</b>${ARROW}</a></li>
+          <li><a href="${mail}"><span class="sv12-alt__k">Services Overview</span><b>Request the ${d.name} Overview</b>${ARROW}</a></li>
+        </ul></div>
+      <form class="form form--framed sv12-form__f" data-demo-form novalidate id="svInquiry" data-inquiry="${key}">
+        <input type="hidden" name="inquiry_type" id="svType" value="${key}">
+        <div class="form__head"><span class="label">Inquiry Type</span><b>${d.name}</b></div>
+        <div class="row2"><div class="fld"><label for="sf1">Name *</label><input id="sf1" autocomplete="name" required></div><div class="fld"><label for="sf2">Company</label><input id="sf2" autocomplete="organization"></div></div>
+        <div class="row2"><div class="fld"><label for="sf3">Email *</label><input id="sf3" data-map="email" type="email" autocomplete="email" required></div><div class="fld"><label for="sf4">Phone</label><input id="sf4" type="tel" autocomplete="tel"></div></div>
+        ${d.form.fields}
+        <div class="fld"><label for="sf9">Tell Us More</label><textarea id="sf9"></textarea></div>
+        <div class="form-actions"><button class="btn btn--lg" type="submit">${d.form.submit} ${ARROW}</button></div>
+        <div class="form-success"><strong style="font-family:var(--font-head2);font-weight:var(--head2-weight);font-size:1.3rem">Thank you</strong><p class="muted" style="margin:.4rem 0 0">Online submissions are not active in this preview, so nothing was sent. Please call 216.765.8000 or email brokerage@guggenheiminc.com.</p></div>
+      </form></div></section>`;
+  const note = `<div class="wrap"><p class="data-note mt-6">Preliminary content structure for ${d.name}. Final service descriptions and claims will be supplied and verified by Guggenheim.</p></div>`;
+  $("#main").innerHTML = hero + nav + note + d.order.map((k) => S[k] || "").join("");
+  $("#main").dataset.service = key;
+
+  // a light hero keeps the navigation legible with a solid header
+  if (d.light) document.body.classList.add("force-solid");
+  G.mount("services");
+
+  /* ---------- Hero mini form continues into the full form (nothing is sent) ---------- */
+  const mini = $("#svMini"), full = $("#svInquiry");
+  if (mini) mini.addEventListener("submit", (e) => {
+    e.preventDefault();
+    mini.querySelectorAll(".err").forEach((x) => x.remove());
+    const bad = $$("input, select", mini).filter((el) => !el.checkValidity());
+    if (bad.length) { bad.forEach((el) => el.closest(".fld")?.insertAdjacentHTML("beforeend", `<div class="err" role="alert">${el.validity.valueMissing ? "Required" : "Enter a valid email address"}</div>`)); bad[0].focus(); return; }
+    $$("[data-map]", mini).forEach((el) => { const t = full.querySelector(`[data-map="${el.dataset.map}"]`); if (t && el.value) t.value = el.value; else if (!t && el.value) { const ta = $("#sf9"); ta.value = (ta.value ? ta.value + "\n" : "") + el.closest(".fld").querySelector("label").textContent.replace(" *", "") + ": " + el.value; } });
+    G.glide ? G.glide($("#svForm")) : $("#svForm").scrollIntoView({ behavior: "smooth" });
+    setTimeout(() => { const nx = $$("input[required], select[required]", full).find((x) => !x.value) || $("#sf1"); nx.focus({ preventScroll: true }); }, 900);
+  });
+
+  /* ---------- Diagram: layer toggles, progressive reveal, step emphasis ---------- */
+  const an = $("#anatomy");
+  const layer = (k) => an.querySelector(dg.legacy ? ".L-" + k : `[data-k="${k}"]`);
+  $$(".anat__keys button", an).forEach((b) => b.addEventListener("click", () => { const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(on)); const l = layer(b.dataset.l); l && l.classList.toggle("is-off", !on); }));
+  if ("IntersectionObserver" in window) { const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { an.classList.add("is-play"); io.disconnect(); } }, { threshold: .3 }); io.observe(an); } else an.classList.add("is-play");
+  const focusL = (l) => { $$(".is-focus", an).forEach((x) => x.classList.remove("is-focus")); if (l) { an.dataset.focus = l; const g = layer(l); g && g.classList.add("is-focus"); } else delete an.dataset.focus; };
+  $$("#svSteps li, .anat__keys button").forEach((el) => {
+    el.addEventListener("mouseenter", () => focusL(el.dataset.l)); el.addEventListener("focus", () => focusL(el.dataset.l));
+    el.addEventListener("mouseleave", () => focusL(null)); el.addEventListener("blur", () => focusL(null));
+  });
+  G.wireOpeners(document); G.reveal(document);
+})();
+</script>
+</body>
+</html>

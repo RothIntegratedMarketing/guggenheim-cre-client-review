@@ -1,0 +1,539 @@
+/* ==========================================================================
+   GUGGENHEIM CRE — DESIGN TOKENS
+   --------------------------------------------------------------------------
+   The entire visual identity is driven from this file. Components never use
+   raw color or font values — only the semantic tokens below.
+
+   To apply a final palette: duplicate a [data-theme] block, rename it, and
+   change the values. To apply a final type system: change the --font-* and
+   --display-* tokens. No page or component needs to be rebuilt.
+
+   Default (:root) = CURRENT GUGGENHEIM IDENTITY (existing logo blues).
+   All other themes are EXPLORATORY previews drawn from the Color Directions
+   draft — none are approved palettes. Revision 3 (Dec 1 2026): every
+   direction is blue-led; accents are reserved for highlights.
+   ========================================================================== */
+
+@font-face { font-family: "Open Sans"; src: url("../assets/fonts/OpenSans-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Open Sans"; src: url("../assets/fonts/OpenSans-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Open Sans"; src: url("../assets/fonts/OpenSans-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Open Sans"; src: url("../assets/fonts/OpenSans-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("../assets/fonts/BarlowCondensed-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Barlow Condensed"; src: url("../assets/fonts/BarlowCondensed-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+
+:root {
+  /* ---- Color: core surfaces ---- */
+  --c-ink:            #07142A;   /* deepest background, primary text on light */
+  --c-ink-2:          #0D2244;   /* raised dark surface */
+  --c-ink-3:          #163563;   /* tertiary dark surface / hover */
+  --c-paper:          #F5F7FA;   /* primary light background */
+  --c-paper-2:        #E9EEF4;   /* alternate light band */
+  --c-white:          #FFFFFF;
+
+  /* ---- Color: brand ---- */
+  --c-primary:        #1F5CA8;   /* established Guggenheim blue (logo) */
+  --c-primary-strong: #123F7A;
+  --c-secondary:      #5E93D6;   /* logo mid blue */
+  --c-tint:           #A9C8EE;   /* logo pale blue */
+
+  /* ---- Color: accent (highlights, active states, markers) ---- */
+  --c-accent:         #7FB2F0;
+  --c-accent-on-dark: #9CC4F5;   /* accent used as TEXT on dark (AA) */
+  --c-accent-on-light:#1F5CA8;   /* accent used as TEXT on light (AA) */
+  --c-accent-contrast:#07142A;   /* text placed on an accent fill */
+
+  /* ---- Color: text & lines ---- */
+  --c-text:           #0B1A30;
+  --c-text-muted:     #4F5F75;
+  --c-on-dark:        #F2F5F9;
+  --c-on-dark-muted:  #9AA9BE;
+  --c-line:           rgba(11, 26, 48, 0.14);
+  --c-line-strong:    rgba(11, 26, 48, 0.32);
+  --c-line-dark:      rgba(242, 245, 249, 0.16);
+
+  /* ---- Atmosphere ---- */
+  --g-atmos: linear-gradient(160deg, #0D2244 0%, #07142A 55%, #050D1C 100%);
+  --g-hero-scrim: linear-gradient(90deg, rgba(7,20,42,.88) 0%, rgba(7,20,42,.55) 42%, rgba(7,20,42,.08) 75%), linear-gradient(0deg, rgba(7,20,42,.85) 0%, rgba(7,20,42,0) 45%);
+  --photo-tint: #1F5CA8;           /* duotone wash on portraits / imagery */
+
+  /* ---- Map ---- */
+  --map-tint:         #1F5CA8;     /* mix-blend 'color' wash over map tiles */
+  --map-tint-opacity: .55;
+  --marker-lease:     #7FB2F0;
+  --marker-sale:      #FFFFFF;
+  --marker-ring:      #07142A;
+  --marker-active:    #FFFFFF;
+
+  /* ---- Interactive ---- */
+  --c-link:           var(--c-accent-on-light);
+  --c-focus:          #7FB2F0;
+  --btn-bg:           var(--c-accent);
+  --btn-fg:           var(--c-accent-contrast);
+  --btn-bg-hover:     #A9C8EE;
+
+  /* ---- Typography ---- */
+  --font-display: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body:    "Open Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-label:   "Barlow Condensed", "Arial Narrow", sans-serif;
+  --display-weight: 200;           /* Thin cut for large editorial display */
+  --display-weight-strong: 400;
+  --display-tracking: -0.035em;
+  --display-em-style: normal;      /* emphasis inside headlines */
+  --display-em-color: var(--c-accent-on-dark);
+  --display-em-color-light: var(--c-accent-on-light);
+  --display-line: .98;
+  --display-case: none;
+  --h3-weight: var(--display-weight);
+  --label-tracking: 0.18em;
+  --label-weight: 500;
+  --label-tracking-sm: .14em;
+  --label-weight-strong: 600;
+  /* statistics, square footage, prices, demographic figures */
+  --font-stat: var(--font-display);
+  --stat-weight: var(--display-weight);
+  --stat-weight-strong: var(--display-weight-strong);
+  --stat-tracking: -0.03em;
+  /* listing / property names (cards, rows, property hero) */
+  --font-property: var(--font-display);
+  --property-weight: var(--display-weight-strong);
+  --property-hero-weight: var(--display-weight);
+  --property-case: none;
+  --property-tracking: -0.015em;
+  --property-hero-tracking: var(--display-tracking);
+  --property-hero-line: var(--display-line);
+  /* primary navigation + property sub-navigation */
+  --font-nav: var(--font-label);
+  --nav-weight: 500;
+  --nav-size: .92rem;
+  --nav-tracking: .14em;
+  --font-subnav: var(--font-body);
+  --subnav-weight: 400;
+  --subnav-size: 1rem;
+  --subnav-case: none;
+  --subnav-tracking: 0;
+  /* application (brand preview) headline cut — short uppercase condensed */
+  --font-cond: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --cond-weight: 600;
+  --cond-weight-strong: 700;
+
+  /* Fluid type scale */
+  --fs-mega: clamp(3.4rem, 9.2vw, 9.5rem);
+  --fs-h1:   clamp(2.6rem, 6vw, 5.75rem);
+  --fs-h2:   clamp(2.1rem, 4.2vw, 4rem);
+  --fs-h3:   clamp(1.45rem, 2.2vw, 2rem);
+  --fs-h4:   1.25rem;
+  --fs-lead: clamp(1.05rem, 1.3vw, 1.25rem);
+  --fs-body: 1rem;
+  --fs-sm:   .875rem;
+  --fs-xs:   .78rem;
+  --fs-label:.8rem;
+
+  /* ---- Space (8pt base, fluid gutters) ---- */
+  --s-1: .25rem; --s-2: .5rem; --s-3: .75rem; --s-4: 1rem; --s-5: 1.5rem;
+  --s-6: 2rem; --s-7: 3rem; --s-8: 4rem; --s-9: 6rem; --s-10: 9rem;
+  --gutter: clamp(1rem, 4vw, 4rem);
+  --section-y: clamp(5rem, 11vw, 10rem);
+  --max-w: 1560px;
+
+  /* ---- Shape & motion ---- */
+  --radius: 0px;                   /* architectural: square by default */
+  --radius-sm: 2px;
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --dur-1: 180ms; --dur-2: 420ms; --dur-3: 900ms; --dur-4: 1400ms;
+  --header-h: 84px;
+
+  /* ---- Section surfaces (lets a palette use mid-tones, not only navy) ---- */
+  --surface-strip:    var(--c-ink);
+  --surface-map:      var(--c-ink);
+  --surface-services: var(--g-atmos);
+  --surface-cta:      var(--c-ink);
+  --cta-accent:       var(--c-accent-on-dark);
+  --cta-muted:        var(--c-on-dark-muted);
+  --cta-btn-bg:       var(--btn-bg);
+  --cta-btn-fg:       var(--btn-fg);
+
+  /* ---- Application palette roles (brand preview page) ----
+     Every palette resolves to the same roles so the applications stay a
+     controlled comparison. Distribution target per application:
+       ~60% blue foundation + neutrals  (deep, rich, mist, white)
+       ~30% supporting blue tones       (medium, bright, soft, pale)
+       ~10% contrasting accent          (accent, accent-lite, avail)
+     The accent is never used for large backgrounds. */
+  --a-deep:   var(--c-ink);
+  --a-rich:   var(--c-primary-strong);
+  --a-medium: var(--c-primary);
+  --a-bright: var(--c-secondary);
+  --a-soft:   var(--c-tint);
+  --a-pale:   var(--c-paper-2);
+  --a-mist:   var(--c-paper);
+  --a-white:  #FFFFFF;
+  --a-accent:      var(--c-accent);            /* contrasting accent fill (small areas) */
+  --a-accent-ink:  var(--c-accent-on-light);   /* accent as text / rule on light */
+  --a-accent-lite: var(--c-accent-on-dark);    /* accent as text / rule on dark */
+  --a-on-accent:   var(--c-accent-contrast);
+  --a-avail:       var(--c-accent);            /* available suites, map site marker */
+  --a-on-avail:    var(--c-accent-contrast);
+  --g-signature: linear-gradient(120deg, var(--a-deep) 0%, var(--a-rich) 45%, var(--a-medium) 100%);
+
+  /* ---- Application headline + figure cut (set per type system) ---- */
+  --font-head: var(--font-cond);
+  --head-weight: 700;
+  --head-case: uppercase;
+  --head-tracking: .004em;
+  --head-line: .9;
+  --head-scale: 1;     /* wider faces scale headline sizes down */
+  --stat-scale: 1;     /* wider figures scale down */
+  --label-scale: 1;    /* wider label faces scale down */
+
+  /* ---- Secondary headings (names, small titles) and functional UI text ---- */
+  --font-head2: var(--font-display);
+  --head2-weight: var(--display-weight-strong);
+  --head2-tracking: -0.015em;
+  --font-ui: var(--font-body);
+  --h3-tracking: -0.02em;
+  --nav-case: uppercase;
+  --font-tag: var(--font-label);
+  /* broker names (cards, profiles, brochures) */
+  --font-name: var(--font-head2); --name-weight: var(--head2-weight); --name-case: none; --name-tracking: var(--head2-tracking);
+}
+
+/* ==========================================================================
+   COLOR DIRECTIONS — revision 3 (Dec 1 2026). Exploratory, not approved.
+   Every direction is BLUE-LED. Accents (indigo, gold, copper, brick, teal)
+   appear only in highlights, rules, markers, available space and CTAs.
+   The hex lists in the comments are the Canva palette (primary · secondary
+   · accent · neutral). Derived steps are marked "derived".
+   ========================================================================== */
+
+/* 01 · Tonal Architectural Blues — six selected colors
+   Primary #061526 #003B71 · Secondary #4B98D8 #A6C9E8 · Accent #0071CE · Neutral #EAF3FA
+   (#F8FAFC removed from the palette; plain white is the functional neutral.
+   ink-2 #04284B is a derived step) */
+[data-theme="tonal-blues"] {
+  --c-ink: #061526; --c-ink-2: #04284B; --c-ink-3: #003B71;
+  --c-paper: #FFFFFF; --c-paper-2: #EAF3FA;
+  --c-primary: #003B71; --c-primary-strong: #061526; --c-secondary: #4B98D8; --c-tint: #A6C9E8;
+  --c-accent: #0071CE; --c-accent-on-dark: #4B98D8; --c-accent-on-light: #0071CE; --c-accent-contrast: #FFFFFF;
+  --display-em-color: #A6C9E8;
+  --c-text: #061526; --c-text-muted: #44566E;
+  --c-on-dark-muted: #A6C9E8;
+  --g-atmos: linear-gradient(165deg, #003B71 0%, #04284B 42%, #061526 100%);
+  --g-hero-scrim: linear-gradient(90deg, rgba(6,21,38,.9) 0%, rgba(6,21,38,.55) 42%, rgba(6,21,38,.05) 78%), linear-gradient(0deg, rgba(6,21,38,.85) 0%, rgba(6,21,38,0) 45%);
+  --photo-tint: #003B71; --map-tint: #003B71;
+  --marker-lease: #4B98D8; --marker-sale: #FFFFFF; --marker-ring: #061526;
+  --btn-bg: #0071CE; --btn-fg: #FFFFFF; --btn-bg-hover: #003B71; --c-focus: #4B98D8;
+  --surface-strip: #003B71; --surface-cta: linear-gradient(115deg, #003B71 0%, #0071CE 100%);
+  --cta-accent: #EAF3FA; --cta-muted: #EAF3FA; --cta-btn-bg: #FFFFFF; --cta-btn-fg: #061526;
+  --a-deep: #061526; --a-rich: #003B71; --a-medium: #0071CE; --a-bright: #4B98D8;
+  --a-soft: #A6C9E8; --a-pale: #EAF3FA; --a-mist: #FFFFFF;
+  --a-accent: #0071CE; --a-accent-ink: #0071CE; --a-accent-lite: #4B98D8; --a-on-accent: #FFFFFF;
+  --a-avail: #0071CE; --a-on-avail: #FFFFFF;
+  --g-signature: linear-gradient(120deg, #061526 0%, #003B71 48%, #0071CE 100%);
+}
+
+/* 02 · Titanium Blue (Muted Blues & Slate)
+   Primary #10151E #101F38 · Secondary #243E60 #466B96 · Accent #829DBB · Neutral #BBC9DA #E8EDF4 */
+[data-theme="slate"] {
+  --c-ink: #10151E; --c-ink-2: #101F38; --c-ink-3: #243E60;
+  --c-paper: #F7F9FB; --c-paper-2: #E8EDF4;
+  --c-primary: #243E60; --c-primary-strong: #101F38; --c-secondary: #466B96; --c-tint: #BBC9DA;
+  --c-accent: #829DBB; --c-accent-on-dark: #BBC9DA; --c-accent-on-light: #466B96; --c-accent-contrast: #10151E;
+  --c-text: #10151E; --c-text-muted: #4E5E73;
+  --c-on-dark-muted: #9FB2C8;
+  --g-atmos: linear-gradient(170deg, #243E60 0%, #101F38 45%, #10151E 100%);
+  --g-hero-scrim: linear-gradient(90deg, rgba(16,21,30,.9) 0%, rgba(16,21,30,.55) 42%, rgba(16,21,30,.05) 78%), linear-gradient(0deg, rgba(16,21,30,.85) 0%, rgba(16,21,30,0) 45%);
+  --photo-tint: #243E60; --map-tint: #243E60; --map-tint-opacity: .65;
+  --marker-lease: #829DBB; --marker-sale: #E8EDF4; --marker-ring: #10151E;
+  --btn-bg: #BBC9DA; --btn-fg: #10151E; --btn-bg-hover: #E8EDF4; --btn-bg-light: #243E60; --btn-fg-light: #FFFFFF; --btn-bg-light-hover: #466B96; --c-focus: #BBC9DA;
+  --surface-strip: #243E60; --surface-cta: #466B96;
+  --cta-accent: #E8EDF4; --cta-muted: #E8EDF4; --cta-btn-bg: #E8EDF4; --cta-btn-fg: #10151E;
+  --a-deep: #10151E; --a-rich: #101F38; --a-medium: #243E60; --a-bright: #466B96;
+  --a-soft: #BBC9DA; --a-pale: #E8EDF4; --a-mist: #F7F9FB;
+  --a-accent: #829DBB; --a-accent-ink: #466B96; --a-accent-lite: #BBC9DA; --a-on-accent: #10151E;
+  --a-avail: #466B96; --a-on-avail: #FFFFFF;
+  --g-signature: linear-gradient(120deg, #10151E 0%, #101F38 35%, #243E60 75%, #466B96 100%);
+}
+
+/* 03 · Midnight Blue & Indigo — midnight blue foundation; indigo and
+   periwinkle only as highlights, markers and calls to action.
+   Primary #0B1430 #142450 · Secondary #233C78 #3F5FA8 #B5C2E2 · Accent #737FAF #A6B0D4 #555F88 (rev. 7: muted, replaces electric violet) · Neutral #E6EAF5 #F6F7FB */
+[data-theme="indigo"] {
+  --c-ink: #0B1430; --c-ink-2: #142450; --c-ink-3: #233C78;
+  --c-paper: #F6F7FB; --c-paper-2: #E6EAF5;
+  --c-primary: #233C78; --c-primary-strong: #142450; --c-secondary: #3F5FA8; --c-tint: #B5C2E2;
+  --c-accent: #A6B0D4; --c-accent-on-dark: #A6B0D4; --c-accent-on-light: #555F88; --c-accent-contrast: #0B1430;
+  --c-text: #0B1430; --c-text-muted: #525B74;
+  --c-on-dark-muted: #A9B4D2;
+  --g-atmos: linear-gradient(165deg, #233C78 0%, #142450 40%, #0B1430 100%);
+  --g-hero-scrim: linear-gradient(90deg, rgba(11,20,48,.9) 0%, rgba(11,20,48,.55) 42%, rgba(11,20,48,.05) 78%), linear-gradient(0deg, rgba(11,20,48,.85) 0%, rgba(11,20,48,0) 45%);
+  --photo-tint: #233C78; --map-tint: #233C78;
+  --marker-lease: #A6B0D4; --marker-sale: #F6F7FB; --marker-ring: #0B1430;
+  --btn-bg: #737FAF; --btn-fg: #FFFFFF; --btn-bg-hover: #555F88; --c-focus: #A6B0D4;
+  --surface-strip: #142450; --surface-cta: #233C78;
+  --cta-accent: #A6B0D4; --cta-muted: #C9D2EA; --cta-btn-bg: #737FAF; --cta-btn-fg: #FFFFFF;
+  --a-deep: #0B1430; --a-rich: #142450; --a-medium: #233C78; --a-bright: #3F5FA8;
+  --a-soft: #B5C2E2; --a-pale: #E6EAF5; --a-mist: #F6F7FB;
+  --a-accent: #737FAF; --a-accent-ink: #555F88; --a-accent-lite: #A6B0D4; --a-on-accent: #FFFFFF;
+  --a-avail: #737FAF; --a-on-avail: #FFFFFF;
+  --g-signature: linear-gradient(120deg, #0B1430 0%, #142450 45%, #233C78 100%);
+}
+
+/* 03b · Atmospheric Indigo — separate from 03. Rich indigo, metallic sapphire,
+   luminous ice blue, architectural white; gradients run indigo → sapphire → ice.
+   Primary #11131E #293567 · Secondary #40558B #063C70 #94BDD4 · Accent #1979BC · Neutral #F5F7FA
+   (#1D2442 and #E2EBF2 are derived steps) */
+[data-theme="atmos-indigo"] {
+  --c-ink: #11131E; --c-ink-2: #1D2442; --c-ink-3: #293567;
+  --c-paper: #F5F7FA; --c-paper-2: #E2EBF2;
+  --c-primary: #293567; --c-primary-strong: #1D2442; --c-secondary: #40558B; --c-tint: #94BDD4;
+  --c-accent: #1979BC; --c-accent-on-dark: #94BDD4; --c-accent-on-light: #063C70; --c-accent-contrast: #FFFFFF;
+  --c-text: #11131E; --c-text-muted: #4D5672;
+  --c-on-dark-muted: #A9B6CF;
+  --g-atmos: linear-gradient(158deg, #40558B 0%, #293567 24%, #11131E 58%, #063C70 100%);
+  --g-hero-scrim: linear-gradient(90deg, rgba(17,19,30,.9) 0%, rgba(17,19,30,.5) 42%, rgba(6,60,112,.08) 78%), linear-gradient(0deg, rgba(17,19,30,.85) 0%, rgba(17,19,30,0) 45%);
+  --photo-tint: #293567; --map-tint: #293567; --map-tint-opacity: .6;
+  --marker-lease: #94BDD4; --marker-sale: #F5F7FA; --marker-ring: #11131E;
+  --btn-bg: #1979BC; --btn-fg: #FFFFFF; --btn-bg-hover: #063C70; --c-focus: #94BDD4;
+  --surface-strip: #293567;
+  --surface-services: linear-gradient(160deg, #293567 0%, #11131E 55%, #063C70 100%);
+  --surface-cta: linear-gradient(115deg, #293567 0%, #063C70 55%, #1979BC 100%);
+  --cta-accent: #F5F7FA; --cta-muted: #DCE6F0; --cta-btn-bg: #F5F7FA; --cta-btn-fg: #11131E;
+  --a-deep: #11131E; --a-rich: #293567; --a-medium: #063C70; --a-bright: #40558B;
+  --a-soft: #94BDD4; --a-pale: #E2EBF2; --a-mist: #F5F7FA;
+  --a-accent: #1979BC; --a-accent-ink: #1979BC; --a-accent-lite: #94BDD4; --a-on-accent: #FFFFFF;
+  --a-avail: #1979BC; --a-on-avail: #FFFFFF;
+  --g-signature: linear-gradient(120deg, #11131E 0%, #293567 34%, #063C70 70%, #1979BC 100%);
+}
+
+/* 04 · Blue & Gold — rich blues, restrained metallic gold details only.
+   Primary #0A1A33 #133766 · Secondary #24508E #3B6FB6 #B9CBE3 · Accent #C4A25A #D9BC7C · Neutral #E9EEF5 #F7F8FA */
+[data-theme="blue-gold"] {
+  --c-ink: #0A1A33; --c-ink-2: #122A4F; --c-ink-3: #133766;
+  --c-paper: #F7F8FA; --c-paper-2: #E9EEF5;
+  --c-primary: #133766; --c-primary-strong: #0A1A33; --c-secondary: #24508E; --c-tint: #B9CBE3;
+  --c-accent: #C4A25A; --c-accent-on-dark: #D9BC7C; --c-accent-on-light: #8A6A22; --c-accent-contrast: #0A1A33;
+  --c-text: #0A1A33; --c-text-muted: #526075;
+  --c-on-dark-muted: #A9B8CF;
+  --g-atmos: linear-gradient(165deg, #24508E 0%, #133766 40%, #0A1A33 100%);
+  --photo-tint: #133766; --map-tint: #133766;
+  --marker-lease: #D9BC7C; --marker-sale: #F7F8FA; --marker-ring: #0A1A33;
+  --btn-bg: #C4A25A; --btn-fg: #0A1A33; --btn-bg-hover: #D9BC7C; --c-focus: #D9BC7C;
+  --surface-strip: #133766; --surface-cta: #24508E;
+  --cta-accent: #D9BC7C; --cta-muted: #C9D5E6; --cta-btn-bg: #C4A25A; --cta-btn-fg: #0A1A33;
+  --a-deep: #0A1A33; --a-rich: #133766; --a-medium: #24508E; --a-bright: #3B6FB6;
+  --a-soft: #B9CBE3; --a-pale: #E9EEF5; --a-mist: #F7F8FA;
+  --a-accent: #C4A25A; --a-accent-ink: #8A6A22; --a-accent-lite: #D9BC7C; --a-on-accent: #0A1A33;
+  --a-avail: #C4A25A; --a-on-avail: #0A1A33;
+  --g-signature: linear-gradient(120deg, #0A1A33 0%, #133766 50%, #24508E 100%);
+}
+
+/* 05 · Blue & Copper — blue foundation, cool neutrals, copper details.
+   Primary #0B1426 #1C2E4F · Secondary #2F4A74 #4A6B9A #BAC7DA · Accent #B8743E #D39462 · Neutral #E8ECF1 #F6F6F5 */
+[data-theme="copper"] {
+  --c-ink: #0B1426; --c-ink-2: #15223B; --c-ink-3: #1C2E4F;
+  --c-paper: #F6F6F5; --c-paper-2: #E8ECF1;
+  --c-primary: #1C2E4F; --c-primary-strong: #0B1426; --c-secondary: #2F4A74; --c-tint: #BAC7DA;
+  --c-accent: #B8743E; --c-accent-on-dark: #D39462; --c-accent-on-light: #8C5427; --c-accent-contrast: #FFFFFF;
+  --c-text: #0F1828; --c-text-muted: #545C69;
+  --c-on-dark-muted: #A8B4C6;
+  --g-atmos: linear-gradient(165deg, #2F4A74 0%, #1C2E4F 40%, #0B1426 100%);
+  --photo-tint: #1C2E4F; --map-tint: #1C2E4F; --map-tint-opacity: .65;
+  --marker-lease: #D39462; --marker-sale: #F6F6F5; --marker-ring: #0B1426;
+  --btn-bg: #B8743E; --btn-fg: #FFFFFF; --btn-bg-hover: #8C5427; --c-focus: #D39462;
+  --surface-strip: #1C2E4F; --surface-cta: #2F4A74;
+  --cta-accent: #D39462; --cta-muted: #C6D0DE; --cta-btn-bg: #B8743E; --cta-btn-fg: #FFFFFF;
+  --a-deep: #0B1426; --a-rich: #1C2E4F; --a-medium: #2F4A74; --a-bright: #4A6B9A;
+  --a-soft: #BAC7DA; --a-pale: #E8ECF1; --a-mist: #F6F6F5;
+  --a-accent: #B8743E; --a-accent-ink: #8C5427; --a-accent-lite: #D39462; --a-on-accent: #FFFFFF;
+  --a-avail: #B8743E; --a-on-avail: #FFFFFF;
+  --g-signature: linear-gradient(120deg, #0B1426 0%, #1C2E4F 50%, #2F4A74 100%);
+}
+
+/* 06 · Midnight Navy & Brick — brick as a selective architectural accent.
+   Primary #0B1220 #1A2B45 · Secondary #2C4366 #48648C #B6C3D5 · Accent #B4502F #D9785A · Neutral #E7EAEF #F6F6F4 */
+[data-theme="brick"] {
+  --c-ink: #0B1220; --c-ink-2: #141E33; --c-ink-3: #1A2B45;
+  --c-paper: #F6F6F4; --c-paper-2: #E7EAEF;
+  --c-primary: #1A2B45; --c-primary-strong: #0B1220; --c-secondary: #2C4366; --c-tint: #B6C3D5;
+  --c-accent: #B4502F; --c-accent-on-dark: #D9785A; --c-accent-on-light: #9A4024; --c-accent-contrast: #FFFFFF;
+  --c-text: #111827; --c-text-muted: #555B66;
+  --c-on-dark-muted: #A6B1C2;
+  --g-atmos: linear-gradient(165deg, #2C4366 0%, #1A2B45 40%, #0B1220 100%);
+  --photo-tint: #1A2B45; --map-tint: #1A2B45; --map-tint-opacity: .65;
+  --marker-lease: #D9785A; --marker-sale: #F6F6F4; --marker-ring: #0B1220;
+  --btn-bg: #B4502F; --btn-fg: #FFFFFF; --btn-bg-hover: #9A4024; --c-focus: #D9785A;
+  --surface-strip: #1A2B45; --surface-cta: #2C4366;
+  --cta-accent: #D9785A; --cta-muted: #C3CCD9; --cta-btn-bg: #B4502F; --cta-btn-fg: #FFFFFF;
+  --a-deep: #0B1220; --a-rich: #1A2B45; --a-medium: #2C4366; --a-bright: #48648C;
+  --a-soft: #B6C3D5; --a-pale: #E7EAEF; --a-mist: #F6F6F4;
+  --a-accent: #B4502F; --a-accent-ink: #9A4024; --a-accent-lite: #D9785A; --a-on-accent: #FFFFFF;
+  --a-avail: #B4502F; --a-on-avail: #FFFFFF;
+  --g-signature: linear-gradient(120deg, #0B1220 0%, #1A2B45 50%, #2C4366 100%);
+}
+
+/* 07 · Blue & Teal — blue is the identity; teal provides contrast.
+   Primary #071A2E #0E3358 · Secondary #1D4F80 #2F6FA6 #B2CBE0 · Accent #2E9E92 #6CC3B5 · Neutral #E4EDF3 #F5F8FA */
+[data-theme="teal"] {
+  --c-ink: #071A2E; --c-ink-2: #0B2744; --c-ink-3: #0E3358;
+  --c-paper: #F5F8FA; --c-paper-2: #E4EDF3;
+  --c-primary: #0E3358; --c-primary-strong: #071A2E; --c-secondary: #1D4F80; --c-tint: #B2CBE0;
+  --c-accent: #2E9E92; --c-accent-on-dark: #6CC3B5; --c-accent-on-light: #1C7468; --c-accent-contrast: #071A2E;
+  --c-text: #071A2E; --c-text-muted: #4B5E6E;
+  --c-on-dark-muted: #A3B9CC;
+  --g-atmos: linear-gradient(165deg, #1D4F80 0%, #0E3358 40%, #071A2E 100%);
+  --g-hero-scrim: linear-gradient(90deg, rgba(7,26,46,.9) 0%, rgba(7,26,46,.55) 42%, rgba(7,26,46,.05) 78%), linear-gradient(0deg, rgba(7,26,46,.85) 0%, rgba(7,26,46,0) 45%);
+  --photo-tint: #0E3358; --map-tint: #0E3358;
+  --marker-lease: #6CC3B5; --marker-sale: #F5F8FA; --marker-ring: #071A2E;
+  --btn-bg: #2E9E92; --btn-fg: #071A2E; --btn-bg-hover: #6CC3B5; --c-focus: #6CC3B5;
+  --surface-strip: #0E3358; --surface-cta: #1D4F80;
+  --cta-accent: #6CC3B5; --cta-muted: #C4D6E6; --cta-btn-bg: #2E9E92; --cta-btn-fg: #071A2E;
+  --a-deep: #071A2E; --a-rich: #0E3358; --a-medium: #1D4F80; --a-bright: #2F6FA6;
+  --a-soft: #B2CBE0; --a-pale: #E4EDF3; --a-mist: #F5F8FA;
+  --a-accent: #2E9E92; --a-accent-ink: #1C7468; --a-accent-lite: #6CC3B5; --a-on-accent: #071A2E;
+  --a-avail: #2E9E92; --a-on-avail: #071A2E;
+  --g-signature: linear-gradient(120deg, #071A2E 0%, #0E3358 50%, #1D4F80 100%);
+}
+
+/* 08 · Editorial Architectural (homepage reference image) — slate-navy
+   foundation, warm white, gold as a fine editorial detail.
+   Primary #0A1A33 #283A55 · Secondary #3E5677 #95A5B5 · Accent #C9A85A #D8BC7A · Neutral #E6E8E7 #FAF9F5 */
+[data-theme="editorial"] {
+  --c-ink: #0A1A33; --c-ink-2: #12264A; --c-ink-3: #1D3560;
+  --c-paper: #FAF9F5; --c-paper-2: #E6E8E7;
+  --c-primary: #283A55; --c-primary-strong: #1A2A44; --c-secondary: #3E5677; --c-tint: #95A5B5;
+  --c-accent: #C9A85A; --c-accent-on-dark: #D8BC7A; --c-accent-on-light: #8E6E25; --c-accent-contrast: #0A1A33;
+  --c-text: #0A1A33; --c-text-muted: #5C6675;
+  --g-atmos: linear-gradient(165deg, #1D3560 0%, #12264A 40%, #0A1A33 100%);
+  --photo-tint: #283A55; --map-tint: #283A55; --map-tint-opacity: .6;
+  --marker-lease: #C9A85A; --marker-sale: #FAF9F5; --marker-ring: #0A1A33;
+  --btn-bg: #C9A85A; --btn-fg: #0A1A33; --btn-bg-hover: #D8BC7A; --c-focus: #D8BC7A;
+  --surface-strip: #283A55;
+  --a-deep: #0A1A33; --a-rich: #283A55; --a-medium: #3E5677; --a-bright: #6F86A3;
+  --a-soft: #95A5B5; --a-pale: #E6E8E7; --a-mist: #FAF9F5;
+  --a-accent: #C9A85A; --a-accent-ink: #8E6E25; --a-accent-lite: #D8BC7A; --a-on-accent: #0A1A33;
+  --a-avail: #C9A85A; --a-on-avail: #0A1A33;
+  --g-signature: linear-gradient(120deg, #0A1A33 0%, #283A55 55%, #3E5677 100%);
+}
+
+/* Default (no data-theme) = Current Guggenheim identity — app roles */
+:root:not([data-theme]), [data-theme=""] {
+  --a-deep: #07142A; --a-rich: #123F7A; --a-medium: #1F5CA8; --a-bright: #5E93D6;
+  --a-soft: #A9C8EE; --a-pale: #E9EEF4; --a-mist: #F5F7FA;
+  --a-accent: #7FB2F0; --a-accent-ink: #1F5CA8; --a-accent-lite: #9CC4F5; --a-on-accent: #07142A;
+  --a-avail: #1F5CA8; --a-on-avail: #FFFFFF;
+  --surface-strip: #123F7A;
+}
+
+/* ==========================================================================
+   TYPOGRAPHY DIRECTIONS — set on <html data-type="…">, independent of color.
+   Revision 3 (Dec 1 2026): the three directions for client review.
+   Revision 5: Precision returns to v1 scale/spacing with Barlow Condensed
+   SemiBold; Editorial returns to title-case Baskerville (Mentor Paige).
+   Revision 4: every direction keeps the brochure hierarchy. Headlines,
+   section titles, property names, broker names, navigation, leasing and
+   availability labels are UPPERCASE; sentence case is for running text only.
+     precision  01 · Architectural Precision   Barlow Condensed + Inter  (DEFAULT)
+     editorial  02 · Editorial Sophistication  Libre Baskerville + Montserrat
+     modern     03 · Contemporary Modernism    Manrope + Source Serif 4
+     v1         internal comparison only: the original prototype type
+                (Helvetica Neue Thin 200 as a system font, Open Sans, Barlow Condensed
+                Medium, +0.18em) — it is simply the :root defaults above.
+   ========================================================================== */
+
+/* 01 · Architectural Precision — Forest Hills brochure standard.
+   Barlow Condensed Bold/SemiBold uppercase: headlines, property names,
+   availability, statistics, marketing information.
+   Inter Regular/Medium/SemiBold: body, supporting information, navigation, UI. */
+[data-type="precision"] {
+  /* Revision 5: v1 scale, proportions and spacing restored as the benchmark;
+     Forest Hills brochure weights — Barlow Condensed SemiBold (not Bold)
+     uppercase for headlines, property and broker names; Barlow Condensed
+     Medium/SemiBold figures; Inter SemiBold uppercase labels; Inter body.
+     Navigation in Title Case (Inter Medium). Sizes inherit v1 (:root). */
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --display-weight: 600; --display-weight-strong: 600; --h3-weight: 600;
+  --display-case: uppercase; --display-tracking: .012em; --display-line: .94; --h3-tracking: .02em;
+  --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-ui: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-head2: "Inter", "Helvetica Neue", Arial, sans-serif; --head2-weight: 600; --head2-tracking: -0.01em;
+  --font-label: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --label-weight: 600; --label-weight-strong: 600; --label-tracking: .08em; --label-tracking-sm: .07em; --fs-label: .74rem;
+  --font-stat: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --stat-weight: 500; --stat-weight-strong: 600; --stat-tracking: .01em;
+  --font-property: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --property-weight: 600; --property-hero-weight: 600; --property-case: uppercase;
+  --property-tracking: .015em; --property-hero-tracking: .012em; --property-hero-line: .92;
+  --font-nav: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --nav-weight: 500; --nav-size: .78rem; --nav-tracking: .08em; --nav-case: uppercase;
+  --font-subnav: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --subnav-weight: 500; --subnav-size: .78rem; --subnav-case: uppercase; --subnav-tracking: .07em;
+  --font-name: "Barlow Condensed", "Arial Narrow", sans-serif; --name-weight: 600; --name-case: uppercase; --name-tracking: .02em;
+  --font-tag: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-head: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --head-weight: 600; --head-case: uppercase; --head-tracking: .012em; --head-line: .92; --head-scale: 1; --stat-scale: 1; --label-scale: .9;
+}
+
+/* 02 · Editorial Sophistication — Mentor Paige Place brochure reference.
+   Libre Baskerville Regular/Bold: editorial headlines, selected property names.
+   Montserrat Regular/Medium/SemiBold: body, supporting info, navigation, figures. */
+[data-type="editorial"] {
+  /* Revision 5: Mentor Paige Place treatment — Libre Baskerville in title /
+     sentence case (not forced uppercase), Montserrat uppercase labels and
+     navigation with open tracking, Montserrat figures. */
+  --font-display: "Libre Baskerville", Georgia, "Times New Roman", serif;
+  --display-weight: 400; --display-weight-strong: 700; --h3-weight: 400;
+  --display-case: none; --display-tracking: -0.018em; --display-line: 1.08; --h3-tracking: -0.01em;
+  --display-em-style: italic;
+  --font-body: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --font-ui: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --font-head2: "Montserrat", "Helvetica Neue", Arial, sans-serif; --head2-weight: 600; --head2-tracking: -0.01em;
+  --font-label: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --label-weight: 600; --label-weight-strong: 600; --label-tracking: .14em; --label-tracking-sm: .12em; --fs-label: .7rem;
+  --font-stat: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --stat-weight: 600; --stat-weight-strong: 600; --stat-tracking: -0.015em;
+  --font-property: "Libre Baskerville", Georgia, serif;
+  --property-weight: 400; --property-hero-weight: 400; --property-case: none;
+  --property-tracking: -0.01em; --property-hero-tracking: -0.018em; --property-hero-line: 1.06;
+  --font-nav: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --nav-weight: 600; --nav-size: .72rem; --nav-tracking: .12em; --nav-case: uppercase;
+  --font-subnav: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --subnav-weight: 600; --subnav-size: .72rem; --subnav-case: uppercase; --subnav-tracking: .1em;
+  --font-name: "Libre Baskerville", Georgia, serif; --name-weight: 400; --name-case: none; --name-tracking: -0.01em;
+  --font-tag: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --fs-body: .97rem;
+  --fs-mega: clamp(2.9rem, 7vw, 7.2rem); --fs-h1: clamp(2.3rem, 4.8vw, 4.6rem);
+  --fs-h2: clamp(1.9rem, 3.4vw, 3.3rem); --fs-h3: clamp(1.3rem, 1.9vw, 1.75rem);
+  --font-head: "Libre Baskerville", Georgia, serif;
+  --head-weight: 400; --head-case: none; --head-tracking: -0.02em; --head-line: 1.06; --head-scale: .74; --stat-scale: .7; --label-scale: .8;
+}
+
+/* 03 · Contemporary Modernism.
+   Manrope Medium/SemiBold/Bold: headlines, property names, navigation,
+   statistics, functional information, maps, site plans, forms.
+   Source Serif 4 Regular (Adobe's current release of Source Serif Pro):
+   editorial body copy and longer property descriptions. */
+[data-type="modern"] {
+  --font-display: "Manrope", "Helvetica Neue", Arial, sans-serif;
+  --display-weight: 500; --display-weight-strong: 700; --h3-weight: 500;
+  --display-case: none; --display-tracking: -0.035em; --display-line: 1.02; --h3-tracking: -0.02em;
+  --font-body: "Source Serif 4", "Source Serif Pro", Georgia, serif;
+  --font-ui: "Manrope", "Helvetica Neue", Arial, sans-serif;
+  --font-head2: "Manrope", "Helvetica Neue", Arial, sans-serif; --head2-weight: 700; --head2-tracking: -0.018em;
+  --font-label: "Manrope", "Helvetica Neue", Arial, sans-serif;
+  --label-weight: 700; --label-weight-strong: 700; --label-tracking: .07em; --label-tracking-sm: .06em; --fs-label: .74rem;
+  --font-stat: "Manrope", "Helvetica Neue", Arial, sans-serif;
+  --stat-weight: 700; --stat-weight-strong: 800; --stat-tracking: -0.03em;
+  --font-property: "Manrope", "Helvetica Neue", Arial, sans-serif;
+  --property-weight: 700; --property-hero-weight: 700; --property-case: uppercase;
+  --property-tracking: 0; --property-hero-tracking: -0.012em; --property-hero-line: .98;
+  --font-nav: "Manrope", "Helvetica Neue", Arial, sans-serif;
+  --nav-weight: 700; --nav-size: .78rem; --nav-tracking: .07em; --nav-case: uppercase;
+  --font-subnav: "Manrope", "Helvetica Neue", Arial, sans-serif;
+  --subnav-weight: 700; --subnav-size: .76rem; --subnav-case: uppercase; --subnav-tracking: .07em;
+  --font-name: "Manrope", "Helvetica Neue", Arial, sans-serif; --name-weight: 700; --name-case: uppercase; --name-tracking: .02em;
+  --fs-body: 1.06rem;
+  --fs-mega: clamp(2.7rem, 6.8vw, 7rem); --fs-h1: clamp(2.1rem, 4.6vw, 4.4rem); --fs-h2: clamp(1.75rem, 3.2vw, 3.1rem); --fs-h3: clamp(1.2rem, 1.7vw, 1.6rem);
+  --font-head: "Manrope", "Helvetica Neue", Arial, sans-serif;
+  --head-weight: 700; --head-case: uppercase; --head-tracking: -0.01em; --head-line: .98; --head-scale: .7; --stat-scale: .78; --label-scale: .82;
+}

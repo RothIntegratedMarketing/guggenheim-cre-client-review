@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Our Team | Guggenheim Commercial Real Estate Group</title>
+  <meta name="description" content="Meet the Guggenheim Commercial Real Estate Group team: brokerage, property management and operations professionals in Solon, Ohio.">
+  <meta name="theme-color" content="#07142A">
+  <link rel="icon" href="assets/brand/logo-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600&family=Inter:wght@300;400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Manrope:wght@500;600;700;800&family=Montserrat:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+  <link rel="stylesheet" href="css/tokens.css?v=15.2">
+  <link rel="stylesheet" href="css/styles.css?v=15.2">
+  <link rel="stylesheet" href="css/r10.css">
+  <link rel="stylesheet" href="css/r11.css">
+  <link rel="stylesheet" href="css/r12.css?v=15">
+  <link rel="stylesheet" href="css/r13.css?v=15.2">
+  <link rel="stylesheet" href="css/r15.css?v=15.2">
+</head>
+<body>
+<main id="main">
+  <section class="page-hero page-hero--plain page-hero--team r13-team-hero on-dark" data-layers="glow">
+        <div class="wrap">
+      <div class="team-hero-text">
+      <div class="eyebrow eyebrow--dark" data-reveal>Our Team</div>
+      <h1 class="sh__title page-title r12-stack" data-reveal data-reveal-delay="1"><span>Know Who</span> <b>You're Working With</b></h1>
+      <p class="sh__lede page-lede" data-reveal data-reveal-delay="2">Meet the professionals behind Guggenheim Commercial Real Estate Group. Our team brings market knowledge, industry experience and personalized attention to every client relationship.</p>
+      <div class="filter-line mt-7" id="teamFilter" role="group" aria-label="Filter by focus" style="--c-text:var(--c-on-dark);--c-text-muted:var(--c-on-dark-muted)" data-reveal data-reveal-delay="2"></div>
+      </div>
+      <figure class="team-hero-faces" data-reveal data-reveal-delay="2"><a href="broker.html?id=steven-roth" aria-label="Steven Roth"><img src="assets/team/steven-roth.jpg" alt=""></a><a href="broker.html?id=barry-rothschild" aria-label="Barry Rothschild"><img src="assets/team/barry-rothschild.jpg" alt=""></a><a href="broker.html?id=dean-august" aria-label="Dean August"><img src="assets/team/dean-august.jpg" alt=""></a><a href="broker.html?id=steve-hagen" aria-label="Stephen Hagen"><img src="assets/team/steve-hagen.jpg" alt=""></a><figcaption>Steven Roth, Barry Rothschild, Dean August and Stephen Hagen</figcaption></figure>
+    </div>
+  </section>
+  <section class="section team-ed team-ed--compact" id="team-list" aria-labelledby="teamHead">
+    <div class="wrap team-ed__grid">
+      <header class="team-ed__head"><div class="eyebrow">Our People</div><h2 class="team-ed__title" id="teamHead">Meet Our <b>Team</b></h2></header>
+      <ol class="team-ed__list" id="teamGrid"></ol>
+    </div>
+  </section>
+  <section class="tc2 on-dark" aria-label="Connect with our team" id="tc">
+    <div class="wrap tc2__grid">
+      <div class="tc2__text" data-reveal>
+        <div class="eyebrow eyebrow--dark">Broker Connections</div>
+        <h2 class="tc2__title r12-stack"><span>Local Knowledge</span> <b>Personal Guidance</b></h2>
+        <p class="tc2__lede">Tell us what you're working on and we'll introduce the broker best suited to your property, market or requirement.</p>
+      </div>
+      <div class="tc2__act" data-reveal data-reveal-delay="1">
+        <div class="btn-row"><a class="btn btn--lg btn--accent" href="#" data-open="contact">Connect With Our Team</a><a class="btn btn--lg btn--outline" href="tel:+12167658000">Call 216.765.8000</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="js/data.js?v=15"></script>
+<script src="js/app.js?v=15.2"></script>
+<script src="js/r10.js"></script>
+<script src="js/r12.js?v=15"></script>
+<script src="js/r13.js?v=15.1"></script>
+<script src="js/r15.js?v=15.2"></script>
+<script>
+(function () {
+  const G = GCRE, $ = G.$, $$ = G.$$;
+  G.mount("team");
+  const filters = [["Leasing", "Leasing"], ["Investment Sales", "Investment Sales"], ["Property Management", "Property Management"], ["Operations & Support", "Operations & Support"]];
+  $("#teamFilter").innerHTML = filters.map(([l, v], i) => `<button aria-pressed="false" data-v="${v}"><span>${l}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>`).join("");
+  function focus(id) { $$(".team-row").forEach((x) => x.classList.toggle("is-on", x.dataset.id === id)); }
+  function render(deal) {
+    const list = G.brokers.filter((b) => !deal || (b.teams || []).includes(deal));
+    $("#teamGrid").innerHTML = list.map((b, i) => {
+      const n = G.listingsFor(b.id).length;
+      return `<li class="team-row${b.group === "leadership" ? " team-row--lead" : ""}" data-id="${b.id}" data-reveal data-reveal-delay="${i % 3}">
+        <a class="team-row__ph portrait" href="broker.html?id=${b.id}" tabindex="-1" aria-hidden="true"><img src="${b.photo}" alt="" loading="lazy"></a>
+        <span class="team-row__n">${String(i + 1).padStart(2, "0")}</span>
+        <div class="team-row__main">
+          <h2 class="team-row__name"><a href="broker.html?id=${b.id}">${b.name}</a></h2>
+          <div class="team-row__title">${b.title}</div>
+          <p class="team-row__focus">${b.focus.join(", ")}</p>
+        </div>
+        <div class="team-row__act">
+          <a href="mailto:${b.email}" aria-label="Email ${b.name}">${G.icon.doc}<span>Email</span></a>
+          <a href="${G.tel(b.phone)}" aria-label="Call ${b.name}">${G.icon.phone}<span>Call</span></a>
+          ${b.linkedin ? `<a href="${b.linkedin}" target="_blank" rel="noopener" aria-label="${b.name} on LinkedIn">${G.icon.ext}<span>LinkedIn</span></a>` : ""}
+          <a class="team-row__go" href="broker.html?id=${b.id}">Learn More ${G.icon.arrow}</a>
+        </div>
+      </li>`;
+    }).join("");
+    $$(".team-row").forEach((r) => { r.addEventListener("mouseenter", () => focus(r.dataset.id)); r.addEventListener("focusin", () => focus(r.dataset.id)); });
+    G.reveal(document);
+  }
+  $$("#teamFilter button").forEach((btn) => btn.addEventListener("click", () => {
+    const on = btn.getAttribute("aria-pressed") !== "true";
+    $$("#teamFilter button").forEach((x) => x.setAttribute("aria-pressed", String(on && x === btn)));
+    render(on ? btn.dataset.v : "");
+  }));
+  render("");
+})();
+</script>
+</body>
+</html>

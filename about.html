@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>About | Guggenheim Commercial Real Estate Group</title>
+  <meta name="description" content="Guggenheim Commercial Real Estate Group is a boutique, full-service commercial real estate firm serving Northeast Ohio and the markets beyond.">
+  <meta name="theme-color" content="#07142A">
+  <link rel="icon" href="assets/brand/logo-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600&family=Inter:wght@300;400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Manrope:wght@500;600;700;800&family=Montserrat:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" crossorigin>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css?v=15.2">
+  <link rel="stylesheet" href="css/styles.css?v=15.2">
+  <link rel="stylesheet" href="css/r10.css">
+  <link rel="stylesheet" href="css/r11.css">
+  <link rel="stylesheet" href="css/r12.css?v=15">
+  <link rel="stylesheet" href="css/r13.css?v=15.2">
+  <link rel="stylesheet" href="css/r15.css?v=15.2">
+</head>
+<body>
+<main id="main">
+  <section class="page-hero page-hero--photo page-hero--about on-dark">
+    <div class="page-hero__media hero-video" data-stock="waterfront" data-w="1800" data-eager>
+      <iframe class="hero-video__frame" data-src="https://player.vimeo.com/video/473161653?background=1&amp;autoplay=1&amp;loop=1&amp;muted=1&amp;dnt=1" title="Guggenheim brand video" allow="autoplay; fullscreen; picture-in-picture" tabindex="-1" aria-hidden="true"></iframe>
+    </div>
+    <button class="video-toggle" type="button" id="videoToggle" aria-pressed="false" hidden><span class="video-toggle__i" aria-hidden="true"></span><span class="video-toggle__t">Pause Video</span></button>
+    <p class="video-note data-note">Video streams from Guggenheim's existing Vimeo account (current website background video). It includes burned-in text and community scenes; replace with final footage when available.</p>
+    <div class="wrap">
+      <div class="eyebrow eyebrow--dark" data-reveal>About Guggenheim</div>
+      <h1 class="sh__title page-title r12-stack" data-reveal data-reveal-delay="1"><span>Experience That Makes</span> <b>a Difference</b></h1>
+      <p class="sh__lede page-lede" data-reveal data-reveal-delay="2">A boutique, full-service commercial real estate firm serving property owners, investors and businesses across Northeast Ohio and beyond.</p>
+    </div>
+  </section>
+
+  <section class="story lit on-dark" aria-label="Our story">
+    <div class="wrap story__grid">
+      <div class="story__sig" data-reveal><img src="assets/brand/vertical-reversed.png" alt="Guggenheim Commercial Real Estate Group"></div>
+      <div class="story__text" data-reveal data-reveal-delay="1">
+        <div class="eyebrow eyebrow--dark">Our Story</div>
+        <h2 class="story__title">Relationship Driven, <span>For Generations</span></h2>
+        <p class="story__lede">Guggenheim Commercial Real Estate Group is a boutique, full-service commercial real estate firm serving property owners, investors and businesses across Northeast Ohio and beyond.</p>
+        <p class="story__body">For generations of clients, our work has been built on firsthand market knowledge, experienced representation and relationships that last beyond a single transaction.</p>
+        <p class="data-note">Founding year conflict on the current website: the video says "since 1956", the Team page says "since 1959", and Armin Guggenheim's biography says Guggenheim Realty started in 1961. Confirm the year before launch.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="numbers numbers--bar numbers--r12" aria-label="Experience by the numbers">
+    <div class="wrap">
+      <div class="eyebrow">Experience by the Numbers</div>
+      <div class="numbers__grid" id="numbers"></div>
+      <p class="data-note">Founding year per the current website; other figures are counts from current listing and team data. Add verified transaction volume, square footage leased and years of combined experience when supplied.</p>
+    </div>
+  </section>
+
+  <section class="section about-story about-story--r10">
+    <div class="wrap about-story__grid">
+      <div class="about-story__text" data-reveal>
+        <div class="eyebrow">Our Approach</div>
+        <h2 class="sh__title">Personal Guidance, <b>Grounded in the Market</b></h2>
+        <p class="lead">Firsthand market knowledge, experienced representation and a clear view of the opportunities and challenges behind every commercial real estate decision.</p>
+        <ul class="r12-ticks"><li>Personal guidance from first conversation to close</li><li>Relationships that last beyond a single transaction</li><li>Recommendations grounded in the local market</li></ul>
+        <p class="data-note">Positioning copy supplied for the prototype; confirm final company statements before launch.</p>
+      </div>
+      <nav class="about-svc" aria-label="Services">
+        <div class="eyebrow">What We Do</div>
+        <a href="services.html#retail"><span>Retail Leasing</span><span class="about-svc__n">01</span><span class="about-svc__go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
+        <a href="services.html#landlord"><span>Landlord Representation</span><span class="about-svc__n">02</span><span class="about-svc__go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
+        <a href="services.html#tenant"><span>Tenant Representation</span><span class="about-svc__n">03</span><span class="about-svc__go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
+        <a href="services.html#investment"><span>Investment Sales</span><span class="about-svc__n">04</span><span class="about-svc__go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
+        <a href="property-managers.html"><span>Property Management</span><span class="about-svc__n">05</span><span class="about-svc__go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
+        <div class="r12-types" aria-label="Property types">
+          <span class="r12-types__k">Property Types</span>
+          <a href="properties.html?type=Retail">Retail</a><a href="properties.html?type=Office">Office</a><a href="properties.html?type=Industrial">Industrial</a><a href="properties.html?type=Land">Land</a><a href="properties.html?type=Multifamily">Multifamily</a><a href="properties.html?offering=Investment">Investment</a>
+        </div>
+      </nav>
+    </div>
+  </section>
+
+  <section class="section band who" aria-label="Who we work with">
+    <div class="wrap">
+      <header class="sh"><div class="sh__text"><div class="eyebrow">Who We Work With</div><h2 class="sh__title">Four Perspectives, <b>One Team</b></h2></div></header>
+      <div class="who__grid">
+        <a class="who__item" href="service.html?s=tenant"><span class="who__n">01</span><h3>Businesses and Tenants</h3><p>Site selection, lease negotiation and expansion planning for retail, office and service users.</p><span class="who__go">Tenant Representation <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
+        <a class="who__item" href="service.html?s=landlord"><span class="who__n">02</span><h3>Property Owners</h3><p>Positioning, marketing and leasing strategy that connects available space with qualified tenants.</p><span class="who__go">Landlord Representation <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
+        <a class="who__item" href="service.html?s=buyer"><span class="who__n">03</span><h3>Investors and Buyers</h3><p>Acquisition and disposition guidance informed by market analysis and transaction experience.</p><span class="who__go">Buyer Representation <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
+        <a class="who__item" href="property-managers.html"><span class="who__n">04</span><h3>Property Managers</h3><p>Leasing support coordinated around your operations and reported back in a form ownership can use.</p><span class="who__go">For Property Managers <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section how how--r12" aria-label="How we work">
+    <div class="wrap how__grid">
+      <div class="how__head"><div class="eyebrow">How We Work</div><h2 class="sh__title r12-stack"><span>From First Conversation</span> <b>to Closing</b></h2></div>
+      <ol class="how__steps">
+        <li data-reveal><span>01</span><h3>Understand</h3><p>We start with your objectives, the property or requirement and the market context around it.</p></li>
+        <li data-reveal data-reveal-delay="1"><span>02</span><h3>Strategize</h3><p>Positioning, pricing guidance and outreach are agreed up front, with a clear plan and timeline.</p></li>
+        <li data-reveal data-reveal-delay="2"><span>03</span><h3>Execute</h3><p>We market, tour, negotiate and report, keeping you informed through lease execution or closing.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ WHERE WE WORK: original geographic illustration ============ -->
+  <section class="markets markets--r12" id="markets" aria-label="Our markets">
+    <div class="markets__text">
+      <div class="eyebrow">Where We Work</div>
+      <h2 class="sh__title r12-stack"><span>Rooted in</span> <b>Northeast Ohio</b></h2>
+      <p class="markets__lede">Headquartered in Solon, Guggenheim represents retail, office and investment properties across Greater Cleveland and Akron / Canton, with assignments in select markets beyond.</p>
+      <ol class="markets__list" id="marketList"></ol>
+      <div class="markets__office">
+        <img src="assets/brand/logo-mark.png" alt="">
+        <div><span class="eyebrow">Headquarters</span><address>30775 Bainbridge Rd., Suite 210<br>Solon, OH 44139</address></div>
+      </div>
+      <p class="data-note">Coverage reflects regions and counties with active assignments. The illustration is an original, simplified rendering of the region, not a survey map. Confirm the firm's full service area before launch.</p>
+    </div>
+    <div class="markets__art"><svg class="geo" id="geo" viewBox="40 40 900 600" role="img" aria-label="Illustrated map of Northeast Ohio showing Guggenheim's markets around Lake Erie"></svg></div>
+  </section>
+
+  <section class="section section--tight closing" aria-label="Next steps">
+    <div class="wrap closing__grid">
+      <a class="closing__item closing__item--deep" href="services.html"><span class="wm wm--card" aria-hidden="true"></span><span class="eyebrow">What We Do</span><span class="closing__t">Explore Our Services</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      <a class="closing__item closing__item--light" href="team.html"><span class="wm wm--card wm--light" aria-hidden="true"></span><span class="eyebrow">Who We Are</span><span class="closing__t">Meet Our Team</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
+
+  <!-- ============ LEAD: Start a Conversation ============ -->
+  <section class="cta cta--contact on-dark" aria-label="Start a conversation">
+    <div class="wrap">
+      <div class="cta__head">
+        <div><div class="eyebrow eyebrow--dark">Contact</div><h2 class="cta__title">Start a <b>Conversation</b></h2></div>
+        <a class="btn btn--lg btn--light" href="#" data-open="contact">Start a Conversation</a>
+      </div>
+      <dl class="cta__cols">
+        <div><dt>Call</dt><dd><a href="tel:+12167658000">216.765.8000</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:brokerage@guggenheiminc.com">brokerage@guggenheiminc.com</a></dd></div>
+        <div><dt>Visit</dt><dd>30775 Bainbridge Rd., Suite 210<br>Solon, OH 44139</dd></div>
+        <div><dt>Follow</dt><dd id="aboutSocial"></dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" crossorigin></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js" crossorigin></script>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" crossorigin></script>
+<script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.3/leaflet-maplibre-gl.js" crossorigin></script>
+<script src="js/data.js?v=15"></script>
+<script src="js/app.js?v=15.2"></script>
+<script src="js/r10.js"></script>
+<script src="js/r12.js?v=15"></script>
+<script src="js/r13.js?v=15.1"></script>
+<script src="js/r15.js?v=15.2"></script>
+<script>
+(function () {
+  const G = GCRE, $ = G.$, $$ = G.$$;
+  G.mount("about");
+  // Verified coverage: regions and counties with current assignments
+  const R = {};
+  G.properties.forEach((p) => { const r = (R[p.region] = R[p.region] || { n: 0, c: new Set(), s: p.state }); r.n++; if (p.county) r.c.add(p.county); });
+  const order = Object.entries(R).sort((a, b) => b[1].n - a[1].n);
+  $("#marketList").innerHTML = order.map(([r, v], i) => `<li><button type="button" data-region="${r}"><span class="markets__n">${String(i + 1).padStart(2, "0")}</span><span class="markets__name">${r}</span><span class="markets__meta">${[...v.c].join(", ")} ${v.c.size === 1 ? "County" : "Counties"}, ${v.s}</span><span class="markets__count">${v.n} ${v.n === 1 ? "listing" : "listings"}</span></button></li>`).join("");
+
+  $("#aboutSocial").innerHTML = G.socialHTML("social--inline");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Video hero (streams from Guggenheim's Vimeo; still image when motion is reduced) */
+  const vf = $(".hero-video__frame"), vt = $("#videoToggle");
+  if (vf && !reduce) {
+    vf.src = vf.dataset.src; vt.hidden = false;
+    vf.addEventListener("load", () => vf.classList.add("is-on"));
+    vt.addEventListener("click", () => {
+      const paused = vt.getAttribute("aria-pressed") === "true";
+      vf.contentWindow.postMessage(JSON.stringify({ method: paused ? "play" : "pause" }), "*");
+      vt.setAttribute("aria-pressed", String(!paused)); vt.querySelector(".video-toggle__t").textContent = paused ? "Pause Video" : "Play Video";
+    });
+  }
+
+  /* Experience by the numbers */
+  const c = G.counts();
+  $("#numbers").innerHTML = [[G.brokers.length, "Team Members", "one Solon office"], [new Set(G.properties.map((p) => p.county).filter(Boolean)).size, "Counties With Assignments", "Ohio and Indiana"], [new Set(G.properties.map((p) => p.city)).size, "Communities", "with active listings"]]
+    .map(([n, l, d], i) => `<div class="num" data-reveal data-reveal-delay="${i}"><span class="num__v" data-count="${n}">0</span><span class="num__meta"><span class="num__l">${l}</span><span class="num__d">${d}</span></span></div>`).join("");
+  G.countUp($("#numbers"));
+
+  /* Where We Work: original, simplified geographic illustration */
+  const X = (lng) => (lng + 84.2) * 227, Y = (lat) => (42.6 - lat) * 303;
+  const pts = (arr) => arr.map(([la, ln]) => `${X(ln).toFixed(1)},${Y(la).toFixed(1)}`).join(" ");
+  const lake = [[41.69,-83.45],[41.6,-83.2],[41.51,-82.94],[41.54,-82.71],[41.45,-82.71],[41.40,-82.55],[41.42,-82.36],[41.47,-82.18],[41.51,-82.03],[41.49,-81.92],[41.51,-81.69],[41.55,-81.60],[41.60,-81.53],[41.67,-81.43],[41.76,-81.28],[41.82,-81.05],[41.86,-80.95],[41.90,-80.80],[41.97,-80.55],[42.0,-80.4],[42.13,-80.09],[42.24,-79.8],[42.5,-79.2],[42.75,-78.9],[42.85,-78.3],[43.1,-78.3],[43.1,-79.8],[42.7,-81.0],[42.66,-81.21],[42.45,-81.6],[42.27,-81.85],[42.09,-82.46],[41.91,-82.51],[42.03,-82.74],[42.10,-83.11],[41.92,-83.38]];
+  const roads = { "I-90": [[41.65,-83.55],[41.37,-82.1],[41.45,-81.92],[41.50,-81.69],[41.58,-81.52],[41.71,-81.25],[41.82,-80.80],[41.92,-80.52],[42.07,-80.1]], "I-80": [[41.6,-83.6],[41.35,-82.1],[41.30,-81.84],[41.24,-81.35],[41.10,-80.75],[41.05,-80.3]], "I-71": [[41.48,-81.69],[41.30,-81.82],[41.14,-81.86],[40.75,-82.5],[40.3,-82.9]], "I-77": [[41.48,-81.67],[41.08,-81.52],[40.80,-81.40],[40.3,-81.45]], "I-76": [[41.08,-81.52],[41.16,-81.2],[41.10,-80.75]], "I-271": [[41.17,-81.80],[41.39,-81.44],[41.62,-81.40]], "I-75": [[41.65,-83.55],[41.0,-83.65],[40.74,-84.1],[40.3,-84.2]] };
+  const cities = [["Toledo", 41.65, -83.55], ["Cleveland", 41.50, -81.69], ["Akron", 41.08, -81.52], ["Canton", 40.80, -81.38], ["Youngstown", 41.10, -80.65], ["Erie", 42.13, -80.09], ["Mansfield", 40.76, -82.52]];
+  const markets = [["Greater Cleveland", 41.47, -81.6, 92], ["Akron / Canton", 40.98, -81.47, 70]].filter(([n]) => G.properties.some((p) => p.region === n));
+  const hq = [41.3898, -81.4412];
+  const seen = new Set(); const L1 = G.properties.filter((p) => p.state === "OH" && X(p.lng) > 60 && !seen.has(p.site || p.id) && seen.add(p.site || p.id));
+  const WEST = G.properties.filter((p) => p.state === "OH" && X(p.lng) <= 60);
+  $("#geo").innerHTML = `
+    <defs><radialGradient id="geoGlow"><stop offset="0" stop-color="currentColor" stop-opacity=".35"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs>
+    <g class="geo__grid">${Array.from({ length: 11 }, (_, i) => `<line x1="${i * 100}" y1="0" x2="${i * 100}" y2="700"/>`).join("")}${Array.from({ length: 8 }, (_, i) => `<line x1="0" y1="${i * 100}" x2="1000" y2="${i * 100}"/>`).join("")}</g>
+    <polygon class="geo__lake" points="${pts(lake)}"/>
+    <text class="geo__water" x="${X(-82.2)}" y="${Y(41.95)}">Lake Erie</text>
+    <line class="geo__state" x1="${X(-80.52)}" y1="${Y(41.98)}" x2="${X(-80.52)}" y2="700"/>
+    <line class="geo__state" x1="0" y1="${Y(41.72)}" x2="${X(-83.45)}" y2="${Y(41.72)}"/>
+    <text class="geo__st" x="${X(-80.3)}" y="${Y(40.5)}">Pennsylvania</text><text class="geo__st" x="${X(-83.3)}" y="${Y(41.85)}">Michigan</text><text class="geo__st geo__st--oh" x="${X(-83.0)}" y="${Y(40.45)}">Ohio</text>
+    <g class="geo__roads">${Object.values(roads).map((r) => `<polyline points="${pts(r)}"/>`).join("")}</g>
+    <g class="geo__rings">${markets.map(([n, la, ln, r], i) => `<a class="geo__mkt" href="properties.html?region=${encodeURIComponent(n)}&view=map" aria-label="View ${G.properties.filter((p) => p.region === n).length} active listings in ${n}"><circle class="geo__hit" cx="${X(ln)}" cy="${Y(la)}" r="${r}"/><circle class="geo__glow" cx="${X(ln)}" cy="${Y(la)}" r="${r * 1.6}" fill="url(#geoGlow)"/>${[1, .66, .33].map((k, j) => `<circle class="geo__ring" style="--d:${i * .6 + j * .5}s" cx="${X(ln)}" cy="${Y(la)}" r="${r * k}"/>`).join("")}</a>`).join("")}</g>
+    <g class="geo__links">${markets.map(([n, la, ln]) => `<path d="M${X(hq[1])},${Y(hq[0])} Q${(X(hq[1]) + X(ln)) / 2 + 40},${(Y(hq[0]) + Y(la)) / 2} ${X(ln)},${Y(la)}"/>`).join("")}${G.properties.some((p) => p.state === "IN") ? `<path d="M${X(hq[1])},${Y(hq[0])} Q${X(-82.4)},${Y(40.7)} 70,600"/>` : ""}</g>
+    <g class="geo__dots">${L1.map((p, i) => `<a class="geo__pt" href="${G.propURL(p)}" aria-label="${p.name}, ${p.city}. View property"><title>${p.name}, ${p.city}</title><circle class="geo__pt-hit" cx="${X(p.lng).toFixed(1)}" cy="${Y(p.lat).toFixed(1)}" r="11"/><circle style="--d:${(i % 7) * .4}s" cx="${X(p.lng).toFixed(1)}" cy="${Y(p.lat).toFixed(1)}" r="4.5"/></a>`).join("")}</g>
+    <g class="geo__cities">${cities.map(([n, la, ln]) => `<circle cx="${X(ln)}" cy="${Y(la)}" r="2"/><text x="${X(ln) + 8}" y="${Y(la) + 4}">${n}</text>`).join("")}</g>
+    <g class="geo__labels">${markets.map(([n, la, ln, r], i) => `<text class="geo__mk" text-anchor="middle" x="${X(ln)}" y="${i ? Y(la) + r + 20 : Y(la) - r - 10}">${n}</text>`).join("")}</g>
+    <g class="geo__hq"><circle class="geo__pulse" cx="${X(hq[1])}" cy="${Y(hq[0])}" r="10"/><image href="assets/brand/mark-circle.png" x="${X(hq[1]) - 17}" y="${Y(hq[0]) - 17}" width="34" height="34"/><text x="${X(hq[1]) + 24}" y="${Y(hq[0]) + 5}">Solon Headquarters</text></g>
+    ${G.properties.some((p) => p.state === "IN") ? `<g class="geo__off"><a href="properties.html?region=${encodeURIComponent("Central Indiana")}&view=map" aria-label="View listings in Central Indiana"><circle cx="70" cy="600" r="5"/><text x="84" y="605">Central Indiana: Martinsville, IN</text></a></g>` : ""}
+    ${WEST.length ? `<g class="geo__off">${WEST.map((p, i) => `<a href="${G.propURL(p)}" aria-label="${p.name}, ${p.city}. View property"><circle cx="70" cy="${560 - i * 26}" r="5"/><text x="84" y="${565 - i * 26}">${p.region}: ${p.city}, ${p.state}</text></a>`).join("")}</g>` : ""}`;
+  $$("#marketList button").forEach((b) => b.addEventListener("click", () => { $$("#marketList button").forEach((x) => x.classList.toggle("is-active", x === b)); $("#geo").dataset.focus = b.dataset.region; }));
+  G.wireOpeners(document); G.reveal(document);
+})();
+</script>
+</body>
+</html>

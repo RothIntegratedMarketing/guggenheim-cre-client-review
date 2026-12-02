@@ -1,0 +1,221 @@
+/* ==========================================================================
+   Guggenheim CRE | Revision 15: final refinements on the approved Revision 14
+   Targeted corrections only. Loaded after r13.css on every page.
+   ========================================================================== */
+
+/* one vertical rhythm for the full-width closing banners */
+:root { --r15-band: clamp(3rem, 5.2vw, 4.5rem); }
+
+/* ---------- Properties: Find Your Fit sits above every map control ---------- */
+.map-col { isolation: isolate; z-index: 0; }
+@media (max-width: 999px) { .map-col { z-index: 60; } }
+.modal { z-index: 1300 !important; }
+.modal--drawer .modal__card { overflow-y: auto !important; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
+/* ---------- Property page map: a smaller preview that clears the top edge ---------- */
+#pMap .leaflet-marker-pane .mk__prev { width: 184px !important; }
+#pMap .mk__prev-b { padding: .5rem .65rem .55rem; }
+#pMap .mk__prev-b b { font-size: .9rem; }
+#pMap .leaflet-popup-content { width: 240px !important; }
+
+/* ---------- Homepage About ---------- */
+@media (min-width: 1000px) {
+  .ab--r12 .ab__lead, .ab--r12 .ab__pull, .ab--r12 .btn-row, .ab--r12 .data-note { grid-column: 7 / 12 !important; padding-left: clamp(1.25rem, 2.6vw, 2.75rem); }
+  .ab--r12 .ab__body { grid-column: 7 / 11 !important; padding-left: clamp(1.25rem, 2.6vw, 2.75rem); }
+}
+.ab .pillars h3 { color: var(--c-text) !important; }
+:root .ab .pillars p { font-size: clamp(.9rem, .95vw, .97rem) !important; line-height: 1.65 !important; }
+
+/* ---------- Our Team ---------- */
+.team-ed__head { grid-column: 1 / -1; margin: 0 0 clamp(2rem, 4vw, 3.25rem); }
+.team-ed__title { margin: .9rem 0 0; font-family: "Barlow Condensed", sans-serif; font-weight: 500; font-size: clamp(2.4rem, 4.4vw, 4.2rem); line-height: .95; letter-spacing: -.005em; text-transform: uppercase; color: var(--c-text); }
+.team-ed__title b { font-weight: 500; color: var(--a-medium, var(--c-accent-on-light)); }
+.team-row--lead .team-row__ph { width: 104px !important; height: auto !important; aspect-ratio: 1; flex: 0 0 104px; }
+.team-row--lead .team-row__ph img { width: 100% !important; height: 100% !important; object-fit: cover; }
+:root .team-ed--compact .team-row--lead { grid-template-columns: 112px minmax(0, 1fr) !important; }
+.team-row--lead .team-row__name { font-size: calc(var(--fs-card, 1.5rem) * 1.12) !important; }
+
+/* ---------- Individual profiles: names readable on the dark hero in every palette ---------- */
+:root .bp-head__name, :root .bp-head__name * { color: var(--a-soft, #A9C8EE) !important; }
+
+/* ---------- About: the lake runs to the screen edge ---------- */
+.markets--r12 { overflow-x: clip !important; }
+.markets--r12 .markets__art { overflow: visible !important; padding-right: 0 !important; }
+.markets--r12 .geo { overflow: visible !important; }
+
+/* ---------- About: closing cards carry the official mark as a faint watermark ---------- */
+:root .closing .wm--card { display: block !important; background-repeat: no-repeat !important; background-position: center !important; background-size: contain !important; aspect-ratio: 634.36 / 523.96 !important; width: clamp(150px, 14vw, 210px) !important; }
+:root .closing .wm--card:not(.wm--light) { background-image: url("../assets/brand/mark-reversed.svg") !important; opacity: .045 !important; }
+:root .closing .wm--card.wm--light { background-image: url("../assets/brand/mark-positive.svg") !important; aspect-ratio: 702.94 / 583.4 !important; opacity: .05 !important; }
+
+/* ---------- Start a Conversation: balanced columns, social links never break ---------- */
+@media (min-width: 1100px) {
+  :root .cta--contact .cta__cols { grid-template-columns: repeat(4, max-content) !important; justify-content: space-between; column-gap: clamp(2rem, 4vw, 4.5rem); }
+}
+@media (min-width: 640px) and (max-width: 1099px) { :root .cta--contact .cta__cols { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+.cta__cols .social, .cta__cols .social li, .cta__cols .social a { white-space: nowrap; }
+.cta__cols .social { flex-wrap: wrap; row-gap: .5rem; }
+.cta__cols .social a { display: inline-flex; align-items: center; gap: .4rem; overflow-wrap: normal; }
+.cta__cols .social svg { flex: none; }
+
+/* ---------- Uniform navy reading panel (homepage search panel as reference; no blur, radius or shadow) ---------- */
+:root .contact-hero-office, :root .cta--clean .cta__panel {
+  background: color-mix(in srgb, var(--a-deep, #07142A) 80%, transparent) !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+}
+:root .contact-hero-office { padding: clamp(1.4rem, 2.2vw, 2rem) clamp(1.5rem, 2.4vw, 2.25rem) !important; border-top: 0 !important; }
+
+/* ---------- Contact: Reach a Broker Directly ---------- */
+:root .r12-brokers .cb > div { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; align-content: center; gap: .15rem !important; min-width: 0; }
+:root .r12-brokers .cb__t { white-space: nowrap; }
+:root .r12-brokers .cb__l { display: grid !important; grid-template-columns: max-content minmax(0, 1fr) !important; justify-items: start; gap: .3rem 1.5rem !important; }
+:root .r12-brokers .cb__l > a { white-space: nowrap; overflow-wrap: normal !important; }
+:root .r12-brokers .cb__li { grid-column: 1; grid-row: 2; justify-self: start !important; margin-top: .15rem !important; white-space: nowrap; }
+@media (max-width: 1180px) and (min-width: 761px), (max-width: 420px) {
+  :root .r12-brokers .cb__l { grid-template-columns: minmax(0, 1fr) !important; }
+  :root .r12-brokers .cb__li { grid-row: auto; }
+  :root .r12-brokers .cb__l > a:not(.cb__li) { white-space: normal; overflow-wrap: anywhere !important; }
+}
+
+/* ---------- Services overview ---------- */
+.page-hero--split .page-hero__mask { clip-path: circle(54% at 82% 57%) !important; }
+.page-hero--split .r13-next--hero.r15-next-inline { position: static !important; translate: none !important; display: inline-flex; flex-direction: row-reverse; align-items: center; gap: .9rem; margin: clamp(1.75rem, 3vw, 2.5rem) 0 0 !important; max-width: none !important; }
+.page-hero--split .r15-next-inline .r12-next__c { width: 40px !important; height: 40px !important; }
+.page-hero--split .r15-next-inline { font-size: .88rem; }
+.svc-block .btn-row { flex-wrap: wrap; }
+
+/* ---------- Inquiry forms: wider, compact, whole form visible under the header ---------- */
+:root .sv12-form { padding-block: clamp(3rem, 5.5vw, 5rem) !important; scroll-margin-top: 0; }
+@media (min-width: 1000px) {
+  :root .sv12-form .sv-form { grid-template-columns: minmax(0, .78fr) minmax(0, 1.32fr) !important; column-gap: clamp(2.5rem, 5vw, 5.5rem) !important; align-items: start; }
+}
+:root .sv12-form__f { padding: clamp(1.5rem, 2.4vw, 2.25rem) clamp(1.5rem, 2.4vw, 2.25rem) !important; gap: .85rem !important; max-width: none !important; width: 100%; }
+:root .sv12-form__f .row2 { gap: .85rem 1.5rem !important; }
+:root .sv12-form__f .fld, :root .r12-hero-form .fld, :root .la-hero .form .fld { gap: .2rem !important; }
+:root .sv12-form__f .fld label, :root .r12-hero-form .fld label, :root .la-hero .form .fld label { margin-bottom: 0 !important; }
+:root .sv12-form__f :is(input, select, .r13-dd__btn), :root .r12-hero-form :is(input, select, .r13-dd__btn), :root .la-hero .form :is(input, select, .r13-dd__btn) { height: 42px !important; min-height: 42px !important; }
+:root .sv12-form__f textarea { height: 84px !important; min-height: 84px !important; }
+:root .sv12-form__f .form__head { padding-bottom: .6rem !important; margin-bottom: .1rem !important; }
+:root .sv12-form__f .form-actions { margin-top: .35rem !important; }
+:root .sv12-form__f :is(input, select, textarea)::placeholder { opacity: 1; }
+:root .sv12-form__f .r13-dd__btn span, :root .sv12-form__f input { text-overflow: ellipsis; }
+
+/* hero inquiry forms: compact; the white forms sit slightly in from the edge */
+:root .r12-hero-form { gap: .75rem !important; padding: clamp(1.4rem, 2.2vw, 2rem) !important; }
+:root .r12-hero-form__lede { margin: 0 0 .2rem; font-size: .95rem; line-height: 1.55; color: var(--c-text-muted); }
+:root .r12-hero-form .btn { margin-top: .35rem; }
+@media (min-width: 1000px) {
+  .sv12-hero:is([data-service="tenant"], [data-service="buyer"]) .sv12-hero__aside { margin-right: clamp(1.5rem, 3.5vw, 4rem) !important; }
+}
+
+/* Seller: the valuation drawing, smaller and lower, between headline and form */
+@media (min-width: 1000px) { .sv12-hero[data-service="seller"] .r12-layers > svg.r12-lines { inset: auto auto 8% 37% !important; width: 26vw !important; height: 19.5vw !important; } }
+
+/* ---------- Full-width closing banners (Start a Conversation as the reference) ---------- */
+.r13-callout.r15-full { padding: 0 !important; background: none !important; }
+.r13-callout.r15-full .r13-callout__in { max-width: none !important; margin: 0 !important; padding: var(--r15-band) max(var(--gutter, 1.5rem), calc((100vw - 1280px) / 2)) !important; }
+main:has(> .r13-callout.r15-full:last-child) { padding-bottom: 0 !important; margin-bottom: 0 !important; }
+
+/* ---------- Property Managers ---------- */
+.pm-hero .r12-layers, .pm-hero .r12-lines { display: none !important; }
+:root .pm-cover { overflow: clip !important; }
+.pm-cover__map, .pm-cover__map svg { overflow: visible !important; }
+#pmLegend small { white-space: nowrap; }
+
+/* Portfolio Leasing: full width, centred composition kept */
+:root .closing-band--full { padding: 0 !important; background: none !important; }
+:root .closing-band--full > .wrap { max-width: none !important; padding: 0 !important; margin: 0 !important; }
+:root .closing-band--full .closing-card { max-width: none !important; width: 100% !important; margin: 0 !important; border-radius: 0 !important; box-shadow: none !important; padding: var(--r15-band) var(--gutter, 1.5rem) !important; }
+:root .closing-band--full .closing-card > * { max-width: 52rem; margin-inline: auto; }
+
+/* ---------- Complimentary Property Leasing Analysis ---------- */
+@media (min-width: 1000px) {
+  :root .la-hero { padding-top: calc(var(--header-h, 70px) + clamp(2.5rem, 4.5vw, 4rem)) !important; padding-bottom: clamp(3rem, 5vw, 4.5rem) !important; }
+  :root .la-hero__grid { align-items: start !important; }
+  :root .la-hero__text { padding-top: clamp(.5rem, 2vw, 2rem); }
+  :root .la-card--r12 { margin-right: clamp(1.5rem, 3.5vw, 4rem) !important; }
+}
+:root .la-hero .form { gap: .75rem !important; }
+:root .la-hero .form textarea { height: 76px !important; min-height: 76px !important; }
+:root .la-card--r12 { padding: clamp(1.4rem, 2.2vw, 2rem) !important; }
+:root .la-card .cta__fine { margin-top: .1rem !important; }
+@media (min-width: 1000px) {
+  :root .la-next { max-width: 1180px !important; margin-inline: auto !important; padding-inline: var(--gutter, 1.5rem) !important; grid-template-columns: auto minmax(0, 1fr) !important; column-gap: clamp(2.5rem, 4.5vw, 4.5rem) !important; align-items: center; }
+}
+:root .la-close3 { padding-block: var(--r15-band) !important; }
+:root :is(.sv12-form__f, .r12-hero-form, .la-hero .form) .fld { margin-bottom: 0 !important; }
+:root .la-hero .form { gap: .9rem !important; }
+:root .sv12-form__f { gap: 1rem !important; }
+
+/* ---------- Footer: links stay on one line; columns restructure instead of squeezing ---------- */
+@media (min-width: 1200px) {
+  :root .footer-grid { grid-template-columns: minmax(0, 1fr) max-content minmax(240px, .95fr) !important; column-gap: clamp(2.5rem, 4.5vw, 5rem) !important; }
+  :root .footer-nav { grid-template-columns: repeat(3, max-content) !important; column-gap: clamp(2rem, 3.4vw, 3.75rem) !important; }
+  :root .footer-nav a { white-space: nowrap; overflow-wrap: normal !important; }
+}
+@media (min-width: 760px) and (max-width: 1199px) {
+  :root .footer-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; }
+  :root .footer-grid > .footer-nav { grid-column: 1 / -1; grid-row: 2; grid-template-columns: repeat(3, max-content) !important; justify-content: start; column-gap: clamp(2.5rem, 6vw, 4.5rem) !important; }
+  :root .footer-nav a { white-space: nowrap; overflow-wrap: normal !important; }
+}
+@media (max-width: 759px) {
+  :root .footer-nav { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  :root .footer-nav a { overflow-wrap: normal !important; }
+}
+
+/* ---------- Color + Type: thin scrollbar, close button top right, fits the viewport ---------- */
+:root .pp__panel { max-height: calc(100vh - 86px) !important; max-height: calc(100dvh - 86px) !important; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.22) transparent; overscroll-behavior: contain; padding-top: 0 !important; }
+:root .pp__panel::-webkit-scrollbar { width: 6px; }
+:root .pp__panel::-webkit-scrollbar-track { background: transparent; }
+:root .pp__panel::-webkit-scrollbar-thumb { background: rgba(255,255,255,.2); border-radius: 3px; }
+:root .pp__panel::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,.34); }
+:root .pp__tabs { position: sticky !important; top: 0 !important; margin: 0 -1rem .75rem !important; padding: .35rem 3rem 0 1rem !important; background: #0F1115 !important; }
+:root .pp__close { position: absolute !important; right: .5rem; top: .45rem; margin: 0 !important; }
+
+/* ---------- Work With Us (lead-generation menu) ---------- */
+.wwu { position: fixed; left: 16px; bottom: 16px; z-index: 300; font-family: "Inter", sans-serif; }
+.wwu__toggle { display: inline-flex; align-items: center; gap: .6rem; height: 44px; padding: 0 1rem 0 .85rem; background: var(--c-ink, #0F1115); color: #fff; border: 1px solid rgba(255,255,255,.16); box-shadow: 0 12px 30px -12px rgba(0,0,0,.5); font-family: "Barlow Condensed", sans-serif; font-weight: 600; font-size: .82rem; letter-spacing: .16em; text-transform: uppercase; cursor: pointer; transition: background-color .25s, border-color .25s; }
+.wwu__toggle:hover, .wwu.is-open .wwu__toggle { background: var(--a-rich, #123F7A); border-color: rgba(255,255,255,.3); }
+.wwu__panel { position: absolute; left: 0; bottom: 54px; width: min(380px, calc(100vw - 32px)); max-height: calc(100vh - 86px); max-height: calc(100dvh - 86px); overflow: auto; background: #0F1115; color: #EEF0F3; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 30px 60px -24px rgba(0,0,0,.55); padding: 0 0 .5rem; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.22) transparent; overscroll-behavior: contain; }
+.wwu__panel[hidden] { display: none; }
+.wwu__panel::-webkit-scrollbar { width: 6px; }
+.wwu__panel::-webkit-scrollbar-thumb { background: rgba(255,255,255,.2); border-radius: 3px; }
+.wwu__head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; padding: 1.1rem 1.25rem .35rem; background: #0F1115; }
+.wwu__title { margin: 0; font-family: "Barlow Condensed", sans-serif; font-weight: 500; font-size: 1.5rem; line-height: 1; letter-spacing: .02em; text-transform: uppercase; color: #fff; }
+.wwu__close { display: inline-grid; place-items: center; width: 32px; height: 32px; margin-right: -.4rem; border: 0; background: none; color: #BFC6CE; cursor: pointer; }
+.wwu__close:hover, .wwu__close:focus-visible { color: #fff; background: rgba(255,255,255,.08); }
+.wwu__intro { margin: 0; padding: 0 1.25rem .9rem; font-size: .86rem; font-weight: 300; line-height: 1.5; color: #B9C1CB; }
+.wwu__list { list-style: none; margin: 0; padding: 0 .5rem; }
+.wwu__list li + li { border-top: 1px solid rgba(255,255,255,.09); }
+.wwu__list a { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; align-items: center; padding: .8rem .75rem; color: #fff; text-decoration: none; transition: background-color .2s; }
+.wwu__list a:hover, .wwu__list a:focus-visible { background: rgba(255,255,255,.05); }
+.wwu__t { font-family: "Barlow Condensed", sans-serif; font-weight: 500; font-size: 1.02rem; letter-spacing: .04em; text-transform: uppercase; line-height: 1.15; }
+.wwu__d { grid-column: 1; font-size: .8rem; font-weight: 300; line-height: 1.45; color: #9AA3AE; margin-top: .15rem; }
+.wwu__go { grid-column: 2; grid-row: 1 / span 2; color: var(--a-soft, #A9C8EE); transition: transform .25s; }
+.wwu__list a:hover .wwu__go { transform: translateX(3px); }
+@media (max-width: 520px) {
+  .wwu__toggle { width: 44px; padding: 0; justify-content: center; }
+  .wwu__toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .wwu__panel { position: fixed; left: 16px; right: 16px; width: auto; bottom: 70px; }
+}
+@media (prefers-reduced-motion: reduce) { .wwu__go, .wwu__list a { transition: none; } }
+.r13-intro-on .wwu { visibility: hidden; }
+
+/* ---------- Optional homepage hero: a barely-there photograph beneath the approved gradient ---------- */
+.r15-hero-photo .hx { position: relative; isolation: isolate; }
+:root.r15-hero-photo .hx::after { display: block !important; content: "" !important; width: auto !important; height: auto !important; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url("../assets/photos/editorial/hero-glass-facade-2600.jpg") center 40% / cover no-repeat; opacity: .1; mix-blend-mode: soft-light; filter: grayscale(1); }
+.r15-hero-row span small { display: block; margin-top: .15rem; color: #8A939E; font-size: .7rem; }
+.r15-hero-row { gap: 1rem; }
+
+/* ---------- Revision 15 contrast QA: exploratory palettes only (the default palette passes unchanged) ----------
+   Accent text on the pale alternate band, and text placed on the copper accent fill, now meet 4.5:1. */
+:root[data-theme="tonal-blues"] { --c-accent-on-light: #0065B8; }
+:root[data-theme="blue-gold"] { --c-accent-on-light: #7A5C1B; }
+:root[data-theme="editorial"] { --c-accent-on-light: #6F5519; }
+:root[data-theme="copper"] { --c-accent-contrast: #0B1426; }
+
+/* ---------- Footer wordmark as supplied vector outlines (no font file); same footprint, outline and fade ---------- */
+:root .footer-word .r15-fw { display: inline-block; position: relative; height: .78em; vertical-align: top; }
+:root .footer-word .r15-fw__svg { position: absolute; display: block; overflow: visible; fill: none; stroke-width: 1px; stroke-miterlimit: 10; }
+:root .footer-word .r15-fw__svg path { vector-effect: non-scaling-stroke; }
