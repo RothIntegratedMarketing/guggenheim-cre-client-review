@@ -162,7 +162,7 @@ GCRE.brokers = [
  {
   "id": "steve-hagen",
   "teams": ["Leasing"],
-  "name": "Stephen Hagen",
+  "name": "Steve Hagen",
   "title": "Senior Advisor",
   "group": "broker",
   "phone": "216.407.9369",
