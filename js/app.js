@@ -70,8 +70,8 @@
   /* ---------- Typography registry (keep in sync with tokens.css) ---------- */
   G.types = [
     { id: "precision", name: "01 · Architectural Precision", note: "Barlow Condensed Regular/Medium · Inter Light", disp: "'Barlow Condensed'", dw: 400, fig: "'Barlow Condensed'", fw: 500 },
-    { id: "editorial", name: "02 · Editorial Sophistication", note: "Libre Baskerville · Montserrat", disp: "'Libre Baskerville'", dw: 400, fig: "'Montserrat'", fw: 600 },
-    { id: "modern", name: "03 · Contemporary Modernism", note: "Manrope · Source Serif 4 (Source Serif Pro)", disp: "'Manrope'", dw: 700, fig: "'Manrope'", fw: 800 },
+    { id: "editorial", name: "02 · Editorial Sophistication", note: "Libre Baskerville · Montserrat", disp: "'Libre Baskerville'", dw: 400, fig: "'Montserrat'", fw: 500 },
+    { id: "modern", name: "03 · Contemporary Modernism", note: "Manrope · Source Sans 3", disp: "'Manrope'", dw: 500, fig: "'Manrope'", fw: 600 },
     { id: "v1", name: "v1 · Original prototype (internal)", note: "Helvetica Neue Thin (system font) · Open Sans", disp: "'Helvetica Neue'", dw: 200, fig: "'Helvetica Neue'", fw: 200 }
   ];
   G.defaultType = "precision";
@@ -415,6 +415,7 @@
         <div class="pp__pane" data-pane="type" hidden>
           <p class="pp-internal">Typography systems swap through the same tokens, independently of color. v1 is kept for comparison. None are approved.</p><p class="pp-client">Preview the website in each typography direction.</p>
           ${G.types.map((t) => `<button class="pp__type ${t.id === "v1" ? "pp-internal" : ""}" data-type="${t.id}" aria-pressed="false"><span class="pp__aa" style="font-family:${t.disp};font-weight:${t.dw}">Aa</span><span class="pp__name">${t.name}<small>${t.note}</small></span><span class="pp__fig" style="font-family:${t.fig};font-weight:${t.fw}">21,007 SF</span></button>`).join("")}
+          <a class="link-arrow pp__compare" href="typography.html">Compare the Typography Systems Side by Side ${G.icon.arrow}</a>
         </div>
         <div class="pp__row pp-internal"><span>Broker portraits: blue tint</span><button class="switch" role="switch" id="tintSwitch" aria-checked="false" aria-label="Blue-tinted broker portraits"></button></div>
         <div class="pp__row pp-internal"><span>Map: dark basemap (comparison)</span><button class="switch" role="switch" id="mapSwitch" aria-checked="false" aria-label="Dark basemap"></button></div>

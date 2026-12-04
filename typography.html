@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Typography Comparison | Guggenheim Commercial Real Estate Group</title>
+  <meta name="description" content="The three typography systems side by side with identical sample content.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#07142A">
+  <link rel="icon" href="assets/brand/logo-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600&family=Inter:wght@300;400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Manrope:wght@300;400;500;600;700;800&family=Montserrat:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" crossorigin>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css?v=15.2">
+  <link rel="stylesheet" href="css/styles.css?v=15.2">
+  <link rel="stylesheet" href="css/r10.css">
+  <link rel="stylesheet" href="css/r11.css">
+  <link rel="stylesheet" href="css/r12.css?v=15">
+  <link rel="stylesheet" href="css/r13.css?v=15.2">
+  <link rel="stylesheet" href="css/r15.css?v=15.2">
+  <link rel="stylesheet" href="css/r16-type.css?v=16.0">
+  <style>
+    /* Typography Comparison page: layout only. Every type style comes from the site's own
+       components and the r16 role tokens; each column sets its own data-type. */
+    .tc-sec { padding-block: clamp(3rem, 6vw, 5.5rem); }
+    .tc-sec + .tc-sec { border-top: 1px solid var(--c-line); }
+    .tc-sec--dark { background: var(--a-deep, #07142A); }
+    .tc-head { display: grid; gap: .9rem; margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem); max-width: 46rem; }
+    .tc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.25rem, 2.6vw, 2.5rem); }
+    .tc-col { min-width: 0; display: grid; align-content: start; gap: 1.1rem; }
+    .tc-sys { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .35rem 1rem; padding-bottom: .9rem; border-bottom: 1px solid var(--c-line); }
+    .tc-sec--dark .tc-sys, .tc-band .tc-sys { border-color: var(--c-line-dark); }
+    .tc-band { padding: clamp(2rem, 4vw, 3.25rem) clamp(1.25rem, 3vw, 2.5rem); background: var(--g-atmos); }
+    .tc-band + .tc-band { margin-top: 1rem; }
+    .tc-band .tc-hx { display: block !important; position: relative !important; min-height: 0 !important; height: auto !important; padding: 1.75rem 0 0 !important; margin: 0 !important; background: none !important; overflow: visible !important; }
+    .tc-band .tc-hx::before, .tc-band .tc-hx::after { content: none !important; }
+    .tc-band .hx__title { margin: 1rem 0 0; max-width: none; }
+    .tc-navbar { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.6rem; padding: 1.1rem 1.25rem; background: var(--a-deep, #07142A); }
+    .tc-navbar.nav { position: static; transform: none; height: auto; width: auto; }
+    .tc-navbar a { white-space: nowrap; }
+    .tc-btns { display: flex; flex-wrap: wrap; gap: .75rem; }
+    .tc-card .pcard { max-width: 26rem; }
+    .tc-figs { display: grid; gap: 1.25rem; }
+    .tc-figs .stat { display: flex; align-items: center; gap: 1rem; padding: 1.25rem; background: var(--surface-strip, #123F7A); color: #fff; text-decoration: none; }
+    .tc-figs dl { display: grid; grid-template-columns: auto 1fr; gap: .5rem 1.25rem; margin: 0; align-items: baseline; }
+    .tc-figs dd { margin: 0; }
+    .tc-facts { padding: 1.25rem 0; border-block: 1px solid var(--c-line); }
+    .tc-caps { display: grid; gap: .9rem; }
+    .tc-caps figure { margin: 0; }
+    .tc-caps figcaption { margin-top: .5rem; }
+    .tc-open { justify-self: start; }
+    @media (max-width: 1023px) {
+      .tc-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .tc-col + .tc-col { padding-top: 2.25rem; border-top: 1px solid var(--c-line); }
+      .tc-sec--dark .tc-col + .tc-col { border-color: var(--c-line-dark); }
+    }
+  </style>
+</head>
+<body class="force-solid">
+<main id="main">
+  <section class="page-hero page-hero--plain on-dark">
+    <div class="wrap">
+      <div class="eyebrow eyebrow--dark">Typography Systems</div>
+      <h1 class="sh__title page-title r12-stack"><span>Typography</span> <b>Comparison</b></h1>
+      <p class="page-lede">The three typography systems side by side, using identical content, colors and layout. Only the typefaces and their calibration change. Use the Color + Type panel to view the comparison in any color direction.</p>
+    </div>
+  </section>
+
+  <section class="tc-sec" aria-labelledby="tc-hero">
+    <div class="wrap">
+      <div class="tc-head"><div class="eyebrow" id="tc-hero">Hero Headline</div></div>
+      <div data-tc-band></div>
+    </div>
+  </section>
+
+  <section class="tc-sec" aria-labelledby="tc-sh">
+    <div class="wrap">
+      <div class="tc-head"><div class="eyebrow" id="tc-sh">Section Heading and Body Paragraph</div></div>
+      <div class="tc-grid" data-tc="section"></div>
+    </div>
+  </section>
+
+  <section class="tc-sec tc-sec--dark on-dark" aria-labelledby="tc-nav">
+    <div class="wrap">
+      <div class="tc-head"><div class="eyebrow eyebrow--dark" id="tc-nav">Navigation and Buttons</div></div>
+      <div class="tc-grid" data-tc="nav"></div>
+    </div>
+  </section>
+
+  <section class="tc-sec" aria-labelledby="tc-card">
+    <div class="wrap">
+      <div class="tc-head"><div class="eyebrow" id="tc-card">Property Listing Card</div></div>
+      <div class="tc-grid" data-tc="card"></div>
+    </div>
+  </section>
+
+  <section class="tc-sec" aria-labelledby="tc-figs">
+    <div class="wrap">
+      <div class="tc-head"><div class="eyebrow" id="tc-figs">Square Footage, Pricing, Labels and Captions</div></div>
+      <div class="tc-grid" data-tc="figs"></div>
+    </div>
+  </section>
+</main>
+<script src="js/data.js?v=15"></script>
+<script src="js/app.js?v=16.0"></script>
+<script src="js/r10.js"></script>
+<script src="js/r12.js?v=15"></script>
+<script src="js/r13.js?v=15.1"></script>
+<script src="js/r15.js?v=15.2"></script>
+<script>
+(function () {
+  const G = GCRE, $ = G.$, $$ = G.$$;
+  G.mount("");
+  const SYS = G.types.filter((t) => t.id !== "v1");
+  const p = G.getProperty("barrington-town-center-sale");
+  const lease = G.getProperty("eastwood-square") || p;
+  const head = (t, dark) => `<div class="tc-sys"><span class="label${dark ? "" : " label--accent"}">${t.name}</span><span class="label muted">${t.note}</span></div>`;
+  const open = (t) => `<a class="link-arrow tc-open" href="index.html?typo=${t.id}">View the Website in This System ${G.icon.arrow}</a>`;
+
+  $("[data-tc-band]").innerHTML = SYS.map((t) => `<div class="tc-band on-dark" data-type="${t.id}">${head(t, true)}
+      <div class="hx tc-hx"><div class="eyebrow eyebrow--dark">Commercial Real Estate <span aria-hidden="true">|</span> Northeast Ohio</div>
+      <h2 class="hx__title r12-stack"><span>Local Expertise</span><span class="hx__strong">Exceptional Perspective</span></h2></div></div>`).join("");
+
+  const cols = {
+    section: (t) => `${head(t)}<div class="eyebrow">Our Markets</div>
+      <h2 class="sh__title r12-stack"><span>Rooted in</span> <b>Northeast Ohio</b></h2>
+      <p class="sh__lede">Guggenheim brokers work the submarkets, corridors and shopping centers of Northeast Ohio every day, so recommendations start from firsthand knowledge of each location.</p>
+      <p>Our approach begins with understanding what success looks like for you. We connect market intelligence, strategic positioning and personal relationships to help you make decisions with greater clarity and confidence.</p>
+      ${open(t)}`,
+    nav: (t) => `${head(t, true)}<nav class="nav tc-navbar" aria-label="Navigation sample, ${t.name}">
+        <a href="properties.html">Properties</a><a href="team.html">Our Team</a><a href="services.html">Services</a><a href="insights.html">Insights</a><a href="about.html">About</a><a href="contact.html">Contact</a><a class="nav-cta" href="contact.html">List a Property</a></nav>
+      <div class="tc-btns"><a class="btn btn--lg btn--light" href="contact.html">Request a Leasing Proposal</a><a class="btn btn--lg btn--outline" href="properties.html">Explore Properties</a></div>
+      <div class="tc-btns"><a class="btn" href="contact.html">Talk to a Broker</a><a class="btn btn--outline" href="properties.html?deal=Lease">For Lease</a></div>`,
+    card: (t) => `${head(t)}<div class="tc-card">${G.cardHTML(p)}</div>`,
+    figs: (t) => `${head(t)}<div class="tc-figs">
+        <div class="stats tc-stats"><div class="stat"><span class="stat__num">16</span><span class="stat__meta"><span class="stat__label">Active Properties</span><span class="stat__sub">Retail, office, land and investment</span></span></div></div>
+        <dl class="tc-facts"><dt class="label muted">Price</dt><dd class="num tc-num">${p.price}</dd><dt class="label muted">Available</dt><dd class="num tc-num">${lease.sfLabel}</dd><dt class="label muted">Building</dt><dd class="num tc-num">21,007 SF</dd></dl>
+        <div class="tc-caps"><span class="label label--accent">For Sale <span aria-hidden="true">|</span> Retail</span>
+          <span class="status"><i class="signal" aria-hidden="true"></i>In Preparation</span>
+          <figure><img src="assets/photos/barrington-feature.jpg" alt="Barrington Town Center, Aurora, Ohio" loading="lazy" width="1200" height="800"><figcaption class="muted">Barrington Town Center, Aurora, Ohio. Aerial view of the shopping center and parking field.</figcaption></figure>
+        </div></div>`
+  };
+  $$("[data-tc]").forEach((g) => { g.innerHTML = SYS.map((t) => `<div class="tc-col" data-type="${t.id}">${cols[g.dataset.tc](t)}</div>`).join(""); });
+  G.wireOpeners && G.wireOpeners(document); G.reveal && G.reveal(document);
+})();
+</script>
+</body>
+</html>
